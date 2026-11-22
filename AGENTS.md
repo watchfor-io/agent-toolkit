@@ -94,6 +94,15 @@ SDKs: `npm install watchfor` · `pip install watchfor` · `gem install watchfor`
 
 - Errors are always JSON `{"error":{"code","message"}}` and the message
   names the allowed values — correct the request and retry.
+- A field the endpoint or tool doesn't take is a `400` naming it, never
+  silently dropped (`isPaused` on `create_monitor` answers
+  `Unknown field: isPaused (use "is_paused")`). Monitor settings are
+  checked with the dashboard's rules: a bad value is a `400` naming
+  `config.<field>`.
+- A few settings are dashboard-only — notification channel setup, on-call
+  schedules, muting a monitor's alerts, host enrolment and more
+  ([list](https://watchfor.io/docs/api#dashboard-only)); a field for one
+  of them is a `400` that says so. Tell the user where to change it.
 - `delete_monitor` / `DELETE /monitors/{id}` is **irreversible** (removes
   alert rules and incident history) — confirm with the user first unless
   they explicitly asked for deletion.
