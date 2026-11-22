@@ -54,8 +54,10 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
    than the full catalog of all types.
 2. `list_locations` for location ids. `get_plan` shows the plan's limits
    (`-1` = unlimited, `0` = feature off) next to live usage.
-3. `create_monitor` (write scope) — interval is seconds, validated against
-   the plan minimum. Credentials (mailbox/FTP passwords, HTTP auth
+3. `create_monitor` (write scope) — interval is seconds (at most 86400),
+   validated against the plan minimum; `config` is checked with the
+   dashboard's rules (a bad value is a 400 naming `config.<field>` — fix that
+   field and retry). Credentials (mailbox/FTP passwords, HTTP auth
    passwords, bearer tokens, `Authorization` / `Cookie` / `X-API-Key`
    header values) are write-only: reads return `"[redacted]"`; omit them
    (or send the mask back) to keep the stored value, and never save the
@@ -89,13 +91,15 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
   OR the regexp `failIfBodyNotMatchesRegexp` / `failIfBodyMatchesRegexp` —
   a keyword is compiled into the regexp the check evaluates; both with
   different meanings is a 400. `confirmationThreshold`, `durationWindow`
-  and `notificationGroupIds` in `config` apply to every rule of the monitor
-  (`null` resets each rule to its own default; `notificationGroupIds: []` = nobody is
+  and `notificationGroupIds` in `config` apply to every rule of the monitor,
+  rules created later included (`null` resets each rule to its own default; `notificationGroupIds: []` = nobody is
   notified — confirm with the user; an id that is not one of the organization's
   contact groups is refused by name, nothing is saved). Setting a body match / expected value
   creates or switches on its alert rule; removing it switches the rule off.
 - `set_monitor_paused` — pause or resume (idempotent; resuming queues one
-  check). For planned work prefer a maintenance window.
+  check). For planned work prefer a maintenance window. To start one
+  paused, `create_monitor` with `is_paused: true`; `scheduling_strategy`
+  (roundrobin / random / parallel) on create or `update_monitor`.
 - `run_check_now` — one immediate check (plan-limited per hour); the result
   lands in `get_monitor_checks` within about a minute.
 
@@ -124,8 +128,10 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
   enabled rule of a severity covers is never alerted at that severity
   (checks still recorded). Omit for all regions; on update `null` or `[]`
   resets. Every other rule — Offline first — is judged from every region:
-  `regions` there is refused with 400. Without `failure_threshold` a
-  network-distance rule confirms after 3 checks (both levels).
+  `regions` there is refused with 400. Without `failure_threshold` a rule
+  takes the monitor's `confirmationThreshold`; with none set, a
+  network-distance rule confirms after 3 checks (both levels), any other
+  after 1.
 - Don't guess network-distance thresholds: `get_suggested_thresholds` (REST
   `GET /v1/monitors/{id}/suggested-thresholds`, read-only; `metric` = a
   `region_scoped` metric of the monitor, or `latency` / `packet_loss` /

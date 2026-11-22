@@ -19,6 +19,8 @@ WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP s
 
 ## Agent surfaces
 
+Monitors, alert rules, incidents, status pages, maintenance windows, reports and more are open to code through REST, MCP and A2A, with the same permissions and data as the dashboard. MCP covers less than REST ([what is REST-only](https://watchfor.io/docs/api/mcp#tools)) and a few settings are still [dashboard-only](https://watchfor.io/docs/api#dashboard-only).
+
 All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan rate limits:
 
 - **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (90 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
