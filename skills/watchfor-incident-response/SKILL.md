@@ -1,84 +1,81 @@
 ---
 name: watchfor-incident-response
-description: Respond to live incidents on WatchFor (watchfor.io) — triage what is firing, explain the root cause from probe data, acknowledge and resolve incidents, and silence planned downtime with maintenance windows. Use when the user says something is down, asks "what's broken", wants an incident acknowledged/resolved, or needs planned maintenance to stop paging.
+description: Responds to live incidents in WatchFor (watchfor.io) - triages what is firing, explains the likely root cause from multi-location probe data, acknowledges and resolves incidents, accepts expected changes, marks false positives and writes post-mortems. Use when the user says something is down or slow, asks "what's broken", "why did I get paged" or "is it us or them", wants an incident acknowledged or resolved, or asks for a post-mortem or incident timeline.
 ---
 
-# WatchFor incident response
+# Incident response
 
-Triage → explain → act. WatchFor incidents are **multi-location confirmed**
-(a firing incident means several probes agree), so treat every firing
-incident as real.
+Triage → explain → act. An incident opens only after several locations
+confirmed the failure, so treat a firing incident as real. A single failed
+check is **Degraded**, not an outage - don't page people over it.
 
-## Setup
+## Triage (read scope)
 
-MCP server `https://watchfor.io/api/mcp` (OAuth 2.1 — no manual key — or
-`Authorization: Bearer wf_live_…`). REST equivalent: `https://watchfor.io/api/v1`.
-Acknowledge/resolve need `write` scope.
+1. `get_summary` - status counts, open incidents, maintenance in progress.
+2. `list_incidents` with `status=firing` (also `acknowledged`). Each
+   incident carries the rule that fired (metric, operator, threshold),
+   severity, duration and `also_failing`: other rules of the same monitor
+   the same failed checks tripped - the same cause, not more outages.
+3. `get_incident` for one incident in full: the humanised message,
+   `root_cause` (expected vs detected, e.g. "HTTP Status Code = 404"), the
+   timeline.
+4. `get_monitor_checks` with `success=false` for the monitor - failing
+   checks per location. `get_check_details` with a check's `run_id` - what
+   the probe saw on that run (HTTP headers and timings, TLS chain, DNS
+   answers, assertion results, the error), secrets redacted.
+5. Still unclear where it breaks? Measure live: `diagnose_target` (DNS,
+   propagation, TLS, headers, ping from up to 3 regions in one call) or
+   `run_diagnostic` for one check (`watchfor-diagnostics`). These send real
+   traffic: write scope and plan allowance.
+6. `list_activity` with `since` / `until` - who changed what (monitors,
+   rules, channels, maintenance) right before it started.
 
-## Triage (read)
+Reading the evidence - timeouts vs 5xx vs DNS vs TLS, one region vs all,
+"is it us or the network": [references/root-cause.md](references/root-cause.md).
 
-1. `get_summary` — counts by status + active incidents in one call.
-2. `list_incidents` `status=firing` — each incident carries the **rule that
-   fired** (metric, operator, threshold), severity and duration, and
-   `also_failing`: the monitor's other rules the same failed checks tripped
-   (one failed check opens one incident) — the same cause, not more outages.
-3. For each affected monitor: `get_monitor_checks` with `success=false` —
-   failing probes with per-location error detail (timeouts vs 5xx vs DNS
-   failures tell different stories). `get_check_details` with a check's
-   `run_id` shows everything the probe saw on that run.
-4. `list_notifications` — confirm alerts were delivered (channel + status).
-   Nothing sent? `get_monitor` → `has_notification_route: false` means the
-   incident reached nobody (empty contact group, no channel, or channels
-   that take warnings only) — say so and point to the group. `get_on_call`
-   says who is on call now and whether they can actually be paged — check
-   it before saying someone was notified.
-5. `list_activity` with `since` / `until` — who changed what (monitors,
-   rules, channels, maintenance), to line the incident up with recent
-   config changes.
-6. Not sure where it breaks? `diagnose_target` measures a host or URL live
-   in one call (DNS, propagation, TLS grade, HTTP headers, ping from up to 3
-   regions; needs a plan with location selection). `run_diagnostic` runs one
-   live check from the probe fleet (e.g. `dns-propagation`, `tls-grade`,
-   `port-checker`), also on targets you don't monitor; `list_diagnostics`
-   lists the checks, their options and the remaining allowance. These send
-   real traffic: write scope, and each spends plan allowance.
-7. What customers see: `list_status_pages` → `get_status_page` (overall
-   status, every component and the monitors behind it) and
-   `list_announcements` (published incidents and maintenance with their
-   update timeline).
+## Who knows about it
 
-Report per incident: monitor, rule, duration, per-location evidence, most
-likely cause, one concrete next step.
+- `list_notifications` - what was sent, to which channel, delivered,
+  failed or silenced.
+- Nothing sent? `get_monitor` → `has_notification_route: false` means the
+  incident reached nobody. `get_on_call` - who is on call and whether they
+  can be paged (`reachable`). Check before saying someone was notified.
+  Routing fixes: `watchfor-alert-routing`.
+- Customers: `list_status_pages` → `get_status_page` (what visitors see)
+  and `list_announcements`. Posting an update: `watchfor-status-pages`.
 
-## Act (write)
+Report per incident: monitor, rule, since when, per-location evidence,
+most likely cause (say how sure), one concrete next step.
 
-- `acknowledge_incident` — marks a human/agent is on it; **stops escalation
-  chains**. Acknowledging an already-resolved incident returns 409.
-- `resolve_incident` — closes it; use when the underlying cause is fixed.
-- `create_maintenance_window` — for planned work: suppresses alerts and
-  excludes the window from uptime, **without pausing checks**. Prefer this
-  over pausing monitors.
-- `set_incident_uptime_exclusion` — once resolved, mark a false positive
+## Act (write scope)
+
+- `acknowledge_incident` - someone is on it; stops escalation and repeat
+  notifications. Acknowledging a resolved incident is 409.
+- `resolve_incident` - only when the cause is fixed. If the failure
+  persists, the alerting engine opens a new incident.
+- `accept_expected_change` - MCP monitors' Tool Inventory Changed
+  incidents only, when the user confirms the change was their own release
+  (optional `note`). An unexpected tool description change can be an MCP
+  rug-pull: ask first. Other incidents → 400; use `resolve_incident`.
+- `set_incident_uptime_exclusion` - after resolving, mark a false positive
   (`excluded: true` with a `reason`): it stays on record but leaves uptime,
-  SLA, reports and the public status page. Firing or acknowledged → 409,
-  resolve first; `excluded: false` undoes it.
+  SLA, reports and the public status page. Firing or acknowledged → 409.
+  `excluded: false` undoes it. Planned work that wasn't in a window: REST
+  `POST /api/v1/incidents/{id}/mark-maintenance`.
+- Planned work still going on: a maintenance window, not a pause
+  (`watchfor-maintenance`).
 
-## Post-mortem (write)
+## Post-mortem
 
-- `get_postmortem` — the incident's post-mortem draft (`postmortem: null`
-  when none exists yet).
-- `update_postmortem` — creates the draft on first call, then updates it:
-  `title`, `severity`, `root_cause_category`, `status` (`draft` /
-  `completed`), `sections` (only the named ones are replaced) and
-  `add_timeline` / `add_action_items` (append, repeats skipped). Write only
-  facts from `get_incident` (timeline, root cause, duration); mark unknowns
-  as not known yet instead of guessing, and label follow-ups as suggestions.
+`get_postmortem` / `update_postmortem` (plan feature; any member may write
+one): [references/postmortems.md](references/postmortems.md).
 
 ## Rules
 
-- Never resolve an incident you have not explained — acknowledge instead.
-- A single failed check = **Degraded**, not an outage; do not page people
-  over it.
-- On HTTP 429 back off per `Retry-After`.
+- Never resolve an incident you haven't explained - acknowledge instead.
+- With OAuth the user's role applies: owners and admins resolve; members
+  can acknowledge and write post-mortems (other changes are 403).
+- State facts from the tools; mark guesses as guesses.
 
-Docs: <https://watchfor.io/docs/api> · Incident model: <https://watchfor.io/docs/core-concepts>
+Docs: <https://watchfor.io/docs/alerting/incidents> ·
+<https://watchfor.io/docs/alerting/root-cause> · <https://watchfor.io/docs/core-concepts>

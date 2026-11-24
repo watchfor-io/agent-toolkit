@@ -1,0 +1,90 @@
+# Connect a client to the WatchFor MCP server
+
+Server: `https://watchfor.io/api/mcp` (Streamable HTTP). `initialize` and
+`tools/list` work without credentials, so a client can connect before
+signing in; the first tool call without credentials answers HTTP 401 with
+`WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"`,
+which is what starts the OAuth flow in clients that support it.
+
+OAuth facts: discovery at `/.well-known/oauth-protected-resource` and
+`/.well-known/oauth-authorization-server`; dynamic client registration;
+PKCE with S256 only; scopes `read`, `write` (plus `offline_access` for a
+refresh token); access tokens last 1 hour, refresh tokens 14 days, rotated
+on every use. Approved apps are listed (and revocable) under Account
+settings → Security → Connected apps.
+
+## Claude Code
+
+Plugin (MCP server + skills):
+
+```bash
+claude plugin marketplace add watchfor-io/agent-toolkit
+claude plugin install watchfor@watchfor
+```
+
+Then `/mcp` → watchfor → Authenticate, or `claude mcp login watchfor` from
+the shell. Server only, without the plugin:
+
+```bash
+claude mcp add --transport http watchfor https://watchfor.io/api/mcp
+```
+
+Headless (`claude -p`, CI) cannot open a browser: sign in once
+interactively, or use an API key:
+
+```bash
+claude mcp add --transport http watchfor https://watchfor.io/api/mcp \
+  --header "Authorization: Bearer $WATCHFOR_API_KEY"
+```
+
+## Cursor
+
+Install the WatchFor plugin from the Cursor Marketplace, or add to
+`~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{ "mcpServers": { "watchfor": { "url": "https://watchfor.io/api/mcp" } } }
+```
+
+Cursor signs in with OAuth from its MCP settings. With a key instead, add
+`"headers": { "Authorization": "Bearer wf_live_..." }`.
+
+## Codex
+
+```bash
+codex mcp add watchfor --url https://watchfor.io/api/mcp
+codex mcp login watchfor --scopes read,write,offline_access
+```
+
+`offline_access` asks for a refresh token, so the sign-in survives the
+1-hour access token. With a key, set `bearer_token_env_var = "WATCHFOR_API_KEY"`
+under `[mcp_servers.watchfor]` in `~/.codex/config.toml`.
+
+## claude.ai and Claude Desktop
+
+Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp`,
+then approve the consent screen.
+
+## VS Code and other JSON-config clients
+
+```json
+{ "servers": { "watchfor": { "type": "http", "url": "https://watchfor.io/api/mcp" } } }
+```
+
+Clients without remote OAuth take the key as a header:
+`Authorization: Bearer wf_live_...`.
+
+## Documentation server (optional)
+
+`https://watchfor.io/api/docs-mcp` - read-only, no authentication:
+`list_docs`, `search_docs`, `search_blog`, `read_doc`. Add it next to the
+product server when the agent should look up how WatchFor works.
+
+## No MCP at all
+
+- REST: `https://watchfor.io/api/v1` with `Authorization: Bearer wf_live_...`
+  (OpenAPI: `https://watchfor.io/openapi.json`).
+- SDKs and CLI: `npm install watchfor` · `pip install watchfor` ·
+  `gem install watchfor`; `watchfor --help`.
+- A2A agent: `https://watchfor.io/api/a2a`, Agent Card at
+  `https://watchfor.io/.well-known/agent-card.json`.
