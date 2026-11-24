@@ -39,8 +39,10 @@ claude mcp add --transport http watchfor https://watchfor.io/api/mcp \
 
 ## Cursor
 
-Install the WatchFor plugin from the Cursor Marketplace, or add to
-`~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+Plugin (server + skills + rule): clone
+`https://github.com/watchfor-io/agent-toolkit` into
+`~/.cursor/plugins/local/watchfor` and reload the window. Server only: add
+to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
 ```json
 { "mcpServers": { "watchfor": { "url": "https://watchfor.io/api/mcp" } } }

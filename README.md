@@ -16,18 +16,24 @@ This repository is a plugin for **Claude Code**, **Cursor** and **Codex**: it co
 /plugin install watchfor --marketplace watchfor-io/agent-toolkit
 ```
 
+(Claude Code 2.1.275 or later.)
+
 Or from the shell: `claude plugin marketplace add watchfor-io/agent-toolkit`, then `claude plugin install watchfor@watchfor`.
 Then run `/mcp`, pick **watchfor** and sign in — the browser opens WatchFor's consent screen. Headless sessions (`claude -p`, CI) can't open a browser: sign in once with `claude mcp login plugin:watchfor:watchfor`, or use an API key (below).
 
 ### Cursor
 
-Install **WatchFor** from the Cursor Marketplace, or add the server to `~/.cursor/mcp.json` and sign in from Cursor's MCP settings:
+Install the plugin from a clone (Cursor loads local plugins from `~/.cursor/plugins/local`):
+
+```bash
+git clone https://github.com/watchfor-io/agent-toolkit ~/.cursor/plugins/local/watchfor
+```
+
+Then run **Developer: Reload Window** and sign in to the `watchfor` server from Cursor's MCP settings. The plugin adds the skills and a `watchfor` rule ([`rules/watchfor.mdc`](./rules/watchfor.mdc)) that Cursor applies when WatchFor tools are in use. MCP server only, in `~/.cursor/mcp.json`:
 
 ```json
 { "mcpServers": { "watchfor": { "url": "https://watchfor.io/api/mcp" } } }
 ```
-
-The plugin adds the skills and a `watchfor` rule ([`rules/watchfor.mdc`](./rules/watchfor.mdc)) that Cursor applies when WatchFor tools are in use.
 
 ### Codex
 
@@ -35,7 +41,7 @@ The plugin adds the skills and a `watchfor` rule ([`rules/watchfor.mdc`](./rules
 codex plugin marketplace add watchfor-io/agent-toolkit
 ```
 
-Then install **WatchFor** from the plugin directory. MCP server only:
+Then open `/plugins` in the Codex CLI (or the **Plugins** tab of the ChatGPT desktop app), pick the WatchFor marketplace and install **WatchFor**. MCP server only:
 
 ```bash
 codex mcp add watchfor --url https://watchfor.io/api/mcp
@@ -51,7 +57,7 @@ codex mcp login watchfor --scopes read,write,offline_access
 | Any client with remote OAuth | Server URL `https://watchfor.io/api/mcp` (Streamable HTTP); it discovers the authorization server from the first `401` |
 | Clients without OAuth | Add the header `Authorization: Bearer wf_live_…` |
 
-The server is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.watchfor/watchfor` ([`server.json`](./server.json)).
+[`server.json`](./server.json) describes the server for the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.watchfor/watchfor`.
 
 ### Headless and CI (API key)
 
