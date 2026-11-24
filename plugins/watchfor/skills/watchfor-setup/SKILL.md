@@ -68,9 +68,9 @@ change monitors), `watchfor-incident-response` (something is down),
   work on every plan; `get_plan` shows what the free plan includes.
 - Sandbox, no key: `GET https://watchfor.io/api/v1/sandbox/summary` returns
   sample data in the real response shapes.
-- A shell is enough for one-off checks: `curl https://watchfor.io/tls/github.com`
-  (`?json` for the full result; `curl https://watchfor.io/help?json` lists
-  the commands).
+- A shell is enough for one-off checks: the free checks answer plain HTTPS
+  requests without a key; the commands and their output are listed at
+  <https://watchfor.io/terminal>.
 
 ## Conventions every call follows
 
@@ -85,8 +85,8 @@ change monitors), `watchfor-incident-response` (something is down),
   `Retry-After` seconds. Send `Idempotency-Key` on REST POSTs you may
   retry.
 - REST: `https://watchfor.io/api/v1`, OpenAPI at
-  `https://watchfor.io/openapi.json`. SDKs: `npm install watchfor`,
-  `pip install watchfor`, `gem install watchfor` (each ships a `watchfor` CLI).
+  `https://watchfor.io/openapi.json`. SDKs for TypeScript, Python and Ruby
+  (each ships a `watchfor` CLI): <https://watchfor.io/docs/api#sdks--cli>.
 
 Docs: <https://watchfor.io/docs/api/authentication> ·
 <https://watchfor.io/docs/api/mcp> · <https://watchfor.io/agents.md>

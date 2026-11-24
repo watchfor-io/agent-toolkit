@@ -38,11 +38,12 @@ start - nothing pages while the job isn't deployed yet.
 | `…/p/<token>/start` | The run started (pairs with the finish ping to time it) |
 
 Add `?rid=<run-id>` to pair a `/start` with its finish. A POST body is
-kept as the run's output. Cron line examples:
+kept as the run's output. Cron line examples (`YOUR_PING_URL` stands for
+the monitor's ping URL):
 
 ```bash
-0 3 * * * /usr/local/bin/backup.sh && curl -fsS --retry 3 "$PING_URL"
-0 3 * * * /usr/local/bin/backup.sh; curl -fsS --retry 3 "$PING_URL/$?"
+0 3 * * * /usr/local/bin/backup.sh && curl -fsS --retry 3 "YOUR_PING_URL"
+0 3 * * * /usr/local/bin/backup.sh; curl -fsS --retry 3 "YOUR_PING_URL/$?"
 ```
 
 The ping host only speaks TLS 1.3: very old curl/OpenSSL builds (CentOS 7,

@@ -6,8 +6,8 @@ alwaysApply: false
 # WatchFor conventions
 
 Apply these whenever you call a tool from the `watchfor` MCP server
-(`https://watchfor.io/api/mcp`). The skills under `skills/` hold the full
-workflows; these are the rules that keep every call correct.
+(`https://watchfor.io/api/mcp`). The plugin's skills (`plugins/watchfor/skills/`)
+hold the full workflows; these are the rules that keep every call correct.
 
 ## Status words
 
