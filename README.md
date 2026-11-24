@@ -6,16 +6,113 @@ Agent-facing tooling for **[WatchFor](https://watchfor.io)** — uptime & infras
 
 WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP servers, game servers, scripted browser journeys (Playwright) and Linux servers from 20 locations across 7 world regions, with **multi-location confirmed alerting**: a failure is only declared *Down* once several locations agree, so alerts reflect real outages rather than one bad network path.
 
+This repository is a plugin for **Claude Code**, **Cursor** and **Codex**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly.
+
+## Install
+
+### Claude Code
+
+```bash
+/plugin install watchfor --marketplace watchfor-io/agent-toolkit
+```
+
+Or from the shell: `claude plugin marketplace add watchfor-io/agent-toolkit`, then `claude plugin install watchfor@watchfor`.
+Then run `/mcp`, pick **watchfor** and sign in — the browser opens WatchFor's consent screen. Headless sessions (`claude -p`, CI) can't open a browser: sign in once with `claude mcp login plugin:watchfor:watchfor`, or use an API key (below).
+
+### Cursor
+
+Install **WatchFor** from the Cursor Marketplace, or add the server to `~/.cursor/mcp.json` and sign in from Cursor's MCP settings:
+
+```json
+{ "mcpServers": { "watchfor": { "url": "https://watchfor.io/api/mcp" } } }
+```
+
+The plugin adds the skills and a `watchfor` rule ([`rules/watchfor.mdc`](./rules/watchfor.mdc)) that Cursor applies when WatchFor tools are in use.
+
+### Codex
+
+```bash
+codex plugin marketplace add watchfor-io/agent-toolkit
+```
+
+Then install **WatchFor** from the plugin directory. MCP server only:
+
+```bash
+codex mcp add watchfor --url https://watchfor.io/api/mcp
+codex mcp login watchfor --scopes read,write,offline_access
+```
+
+### Other MCP clients
+
+| Client | How |
+| --- | --- |
+| claude.ai, Claude Desktop | Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp` |
+| VS Code | `.vscode/mcp.json`: `{ "servers": { "watchfor": { "type": "http", "url": "https://watchfor.io/api/mcp" } } }` |
+| Any client with remote OAuth | Server URL `https://watchfor.io/api/mcp` (Streamable HTTP); it discovers the authorization server from the first `401` |
+| Clients without OAuth | Add the header `Authorization: Bearer wf_live_…` |
+
+The server is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.watchfor/watchfor` ([`server.json`](./server.json)).
+
+### Headless and CI (API key)
+
+Create a key in the dashboard (**Settings → API keys**, `read` or `read+write`), keep it in a secret store, and send it as a Bearer token:
+
+```bash
+claude mcp add --transport http watchfor https://watchfor.io/api/mcp \
+  --header "Authorization: Bearer $WATCHFOR_API_KEY"
+
+curl https://watchfor.io/api/v1/summary -H "Authorization: Bearer $WATCHFOR_API_KEY"
+```
+
+Codex reads it from the environment with `bearer_token_env_var = "WATCHFOR_API_KEY"` under `[mcp_servers.watchfor]` in `~/.codex/config.toml`.
+
+### Skills only
+
+```bash
+npx skills add watchfor-io/agent-toolkit
+```
+
+The same skills are served at [`/.well-known/agent-skills/index.json`](https://watchfor.io/.well-known/agent-skills/index.json).
+
+## Skills
+
+| Skill | Use it when |
+| --- | --- |
+| [`watchfor-setup`](./skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
+| [`watchfor-monitoring`](./skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 31 monitor types), hosts |
+| [`watchfor-incident-response`](./skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
+| [`watchfor-diagnostics`](./skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 27 checks, graded A+ to F where it applies |
+| [`watchfor-maintenance`](./skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
+| [`watchfor-status-pages`](./skills/watchfor-status-pages/SKILL.md) | What customers see; creating pages, posting and updating incident announcements |
+| [`watchfor-reliability-reports`](./skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |
+| [`watchfor-bulk-operations`](./skills/watchfor-bulk-operations/SKILL.md) | Pausing, resuming or deleting many monitors, batch calls, cleanup audits |
+| [`watchfor-alert-routing`](./skills/watchfor-alert-routing/SKILL.md) | Who gets paged, why an alert didn't arrive, contacts, groups and on-call |
+| [`watchfor-game-servers`](./skills/watchfor-game-servers/SKILL.md) | Game server monitors: query ports, players, latency, packet loss and jitter per region |
+| [`watchfor-browser-checks`](./skills/watchfor-browser-checks/SKILL.md) | Writing, test-running and scheduling Playwright browser checks; Core Web Vitals |
+
+Each skill is a short `SKILL.md` with the workflow; details load from its `references/` only when needed.
+
+## What the plugin does
+
+- **Connects one remote MCP server**, `https://watchfor.io/api/mcp`, over HTTPS. Every tool call goes to WatchFor with your OAuth token (or API key) and acts only on organizations you belong to, with your role's permissions. Read-only access is enough for everything except changes, live diagnostics and Playwright test runs.
+- **Runs nothing on your machine**: no hooks, no scripts, no local server, no package installs. Skills and the Cursor rule are Markdown instructions.
+- **Sends nothing anywhere else.** Live diagnostics (`run_diagnostic`, `diagnose_target`) make WatchFor's probe fleet send real traffic to the target you name; MCP clients ask before running them.
+- Privacy: <https://watchfor.io/legal/privacy> · Terms: <https://watchfor.io/legal/terms> · Security: <https://watchfor.io/docs/security>
+
 ## What's in this repo
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| [`AGENTS.md`](./AGENTS.md) | Instructions for AI agents: when to use WatchFor, how to authenticate, first calls to make |
-| [`skills/watchfor-monitoring/SKILL.md`](./skills/watchfor-monitoring/SKILL.md) | Agent skill for monitoring tasks — install with `npx skills add watchfor-io/agent-toolkit` |
-| [`skills/watchfor-incident-response/SKILL.md`](./skills/watchfor-incident-response/SKILL.md) | Agent skill for live incidents: triage, root cause, acknowledge/resolve, post-mortems |
-| [`skills/watchfor-reliability-reports/SKILL.md`](./skills/watchfor-reliability-reports/SKILL.md) | Agent skill for uptime and reliability reports: MTTR/MTBF, least reliable monitors, plain-language summaries |
-| [`plugin.json`](./plugin.json) | [Agent Plugins](https://agent-plugins.org) manifest |
-| [`mcp.json`](./mcp.json) | MCP server configuration (product + documentation servers) |
+| [`.claude-plugin/`](./.claude-plugin) | Claude Code plugin manifest and marketplace (`watchfor@watchfor`) |
+| [`.mcp.json`](./.mcp.json) | MCP server for Claude Code and the Codex compatibility manifest |
+| [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Cursor plugin manifest |
+| [`rules/watchfor.mdc`](./rules/watchfor.mdc) | Cursor rule: conventions for WatchFor tool calls |
+| [`plugin.json`](./plugin.json) · [`mcp.json`](./mcp.json) | Portable [Agent Plugins](https://agent-plugins.org) manifest and MCP config (Codex, ChatGPT, Cursor and other hosts) |
+| [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) · [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) | OpenAI listing metadata and the Codex repo marketplace |
+| [`server.json`](./server.json) | [MCP Registry](https://registry.modelcontextprotocol.io) entry `io.watchfor/watchfor` |
+| [`skills/`](./skills) | Eleven agent skills (`SKILL.md` + `references/`) |
+| [`AGENTS.md`](./AGENTS.md) · [`llms.txt`](./llms.txt) | Instructions and an index for agents reading this repo |
+| [`assets/logo.png`](./assets/logo.png) | Logo used by the plugin listings |
 
 ## Agent surfaces
 
@@ -87,6 +184,7 @@ With an OAuth token, pick the organization: `new WatchFor({ apiKey, organization
 or `watchfor --organization <id>` (env `WATCHFOR_ORGANIZATION`) on the CLI. List the ids a token
 can use with `GET /api/v1/organizations` — `organizations.list()` in the SDKs, `watchfor organizations`
 on the CLI (SDKs 0.16.0+).
+
 
 ## Quickstart (60 seconds)
 
