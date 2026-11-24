@@ -22,7 +22,10 @@ codes). One rule per metric per severity per region scope - a duplicate is
 
 Every new monitor gets the type's default rules (system rules). They can be
 tuned and disabled (`update_alert_rule` `enabled: false`) but not deleted
-(403). Custom rules can be deleted with `delete_alert_rule`.
+(403), and what they watch is fixed (the Up/Down rule's condition, a
+default's metric: 400) - for another metric, create a custom rule. Custom
+rules can be deleted with `delete_alert_rule`. `list_alert_rules` gives the
+rule ids.
 
 `create_alert_rule` and `update_alert_rule` answer with `warnings` when a
 saved rule can't fire as the monitor is set up today (a region the monitor
@@ -86,7 +89,9 @@ out the formula), which region the all-regions values come from, and which
 regions need their own. `ready: false` until a region has enough checks.
 Packet loss moves one packet at a time (`packets_per_check`; 5 packets =
 20 % steps) - never set a loss threshold below one packet. Show the values,
-then create the rules the user accepts.
+then create the rules the user accepts (`create_alert_rule`, or
+`update_alert_rule` for a rule that exists; a region's own network-distance
+rule takes `regions`).
 
 ## Why didn't it alert / why so noisy
 

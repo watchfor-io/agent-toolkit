@@ -14,7 +14,9 @@ raw answer - the target doesn't have to be a monitor, or the user's.
 
 - **"What's wrong with X?"** → `diagnose_target` with the host or URL: DNS,
   propagation across every location, TLS grade, HTTP headers and ping from
-  up to 3 regions, with one verdict. Start here when unsure.
+  up to 3 regions, with one verdict. Start here when unsure. It needs a
+  plan with location selection; on other plans run the single checks with
+  `run_diagnostic`.
 - **One question** → `run_diagnostic` with `tool` = a slug and `target`
   (+ `options`, optional `location_id`). Slugs, what each answers and its
   options: [references/catalog.md](references/catalog.md). Short aliases
@@ -33,7 +35,10 @@ REST: `GET /api/v1/diagnostics`, `POST /api/v1/diagnostics/{slug}`,
   ask before running it.
 - Allowance: per check, per organization, per hour, by plan - the same
   bucket the dashboard spends; plus at most 50 distinct targets per
-  organization per hour. Over it: 429 with `Retry-After`. Don't loop.
+  organization per hour. Over it: 429 with `Retry-After`. Don't loop;
+  every answer carries `remaining` - pace a long investigation by it.
+- What a monitor already recorded comes from `get_monitor` and
+  `get_monitor_checks`; a diagnostic measures now.
 - Location: `location_id` (from `list_locations`) pins where it runs on
   plans that allow picking; otherwise it runs from the location nearest the
   caller and says so. Fan-out checks (`dns-propagation`, `cdn-check`) use

@@ -83,6 +83,10 @@ Clients without remote OAuth take the key as a header:
 `https://watchfor.io/api/docs-mcp` - read-only, no authentication:
 `list_docs`, `search_docs`, `search_blog`, `read_doc`. Add it next to the
 product server when the agent should look up how WatchFor works.
+`search_docs` returns sections with a `url` (`/docs/<page>#<anchor>`): pass
+it to `read_doc` to read just that section (a bare page path reads the
+whole page). `search_blog` finds posts for deeper reading, read the same
+way; posts are dated, so for product facts and limits the docs win.
 
 ## No MCP at all
 

@@ -63,6 +63,9 @@ from organization secrets: [references/credentials.md](references/credentials.md
   the credential again in the same call.
 - `run_check_now` - one immediate check (plan-limited per hour); the result
   shows in `get_monitor_checks` within about a minute.
+- Certificate and domain expiry across many monitors: `get_summary` (counts
+  plus the ten soonest) in one call - never one `get_monitor` per SSL or
+  RDAP monitor.
 - Pausing, maintenance and releases: `watchfor-maintenance`. Deleting and
   bulk changes: `watchfor-bulk-operations`.
 

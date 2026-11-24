@@ -18,7 +18,10 @@ A plan feature (`get_plan`); any member may write one.
    told when), `list_activity` (changes before it started).
 2. Draft with `update_postmortem`: summary, impact (duration, which
    monitors, which status-page components), timeline, root cause, what went
-   well, what didn't, action items.
+   well, what didn't, action items. `add_timeline` is for what the incident
+   doesn't already record - its own events (started, acknowledged,
+   resolved) show in the post-mortem without being copied. `severity` is
+   your assessment of the impact (`minor` / `major` / `critical`).
 3. Only facts from the tools. Mark unknowns as "not known yet" and label
    follow-ups as suggestions; the user completes and publishes it.
 4. Leave `status: "draft"` unless the user says it is final.
