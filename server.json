@@ -1,0 +1,27 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.watchfor/watchfor",
+	"title": "WatchFor",
+	"description": "Uptime & infrastructure monitoring: monitors, incidents, status pages, live diagnostics.",
+	"version": "1.0.0",
+	"websiteUrl": "https://watchfor.io/docs/api/mcp",
+	"repository": {
+		"url": "https://github.com/watchfor-io/agent-toolkit",
+		"source": "github"
+	},
+	"icons": [
+		{
+			"src": "https://watchfor.io/icon.png",
+			"mimeType": "image/png",
+			"sizes": [
+				"512x512"
+			]
+		}
+	],
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://watchfor.io/api/mcp"
+		}
+	]
+}

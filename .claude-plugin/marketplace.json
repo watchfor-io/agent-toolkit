@@ -1,0 +1,23 @@
+{
+	"name": "watchfor",
+	"owner": {
+		"name": "WatchFor",
+		"email": "hello@watchfor.io",
+		"url": "https://watchfor.io"
+	},
+	"description": "WatchFor uptime & infrastructure monitoring for Claude Code: the WatchFor MCP server (OAuth) plus agent skills.",
+	"plugins": [
+		{
+			"name": "watchfor",
+			"source": "./",
+			"description": "Uptime & infrastructure monitoring for AI agents: create and tune monitors for websites, APIs, SSL, DNS, cron jobs, MCP servers, game servers and Playwright journeys (31 monitor types), triage incidents with multi-location evidence, run live diagnostics from 20 locations, and manage maintenance, status pages, alert routing and reliability reports on watchfor.io.",
+			"category": "monitoring",
+			"tags": [
+				"monitoring",
+				"uptime",
+				"incidents",
+				"mcp"
+			]
+		}
+	]
+}

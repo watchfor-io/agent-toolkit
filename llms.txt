@@ -1,0 +1,35 @@
+# WatchFor Agent Toolkit
+
+> Plugin and agent skills for WatchFor (https://watchfor.io), uptime & infrastructure monitoring operated by AI agents: the hosted MCP server https://watchfor.io/api/mcp (OAuth 2.1 or an API key) plus eleven SKILL.md workflows. Installable in Claude Code, Cursor and Codex; any MCP client can use the server directly.
+
+## Start here
+
+- [AGENTS.md](https://github.com/watchfor-io/agent-toolkit/blob/main/AGENTS.md): when to use WatchFor, authentication, surfaces, first calls and conventions
+- [README.md](https://github.com/watchfor-io/agent-toolkit/blob/main/README.md): install per client (Claude Code, Cursor, Codex, other MCP clients, headless with an API key)
+
+## Skills
+
+- [watchfor-setup](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-setup/SKILL.md): connect a client, fix 401/403, organizations, plan limits
+- [watchfor-monitoring](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-monitoring/SKILL.md): create and change monitors and alert rules; per-type references
+- [watchfor-incident-response](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-incident-response/SKILL.md): triage, root cause, acknowledge/resolve, post-mortems
+- [watchfor-diagnostics](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-diagnostics/SKILL.md): live checks from the probe fleet, graded A+ to F
+- [watchfor-maintenance](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-maintenance/SKILL.md): maintenance windows, pausing, release markers, integrity baselines
+- [watchfor-status-pages](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-status-pages/SKILL.md): status pages and incident announcements
+- [watchfor-reliability-reports](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-reliability-reports/SKILL.md): uptime, SLA, MTTR/MTBF, report emails
+- [watchfor-bulk-operations](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-bulk-operations/SKILL.md): bulk pause/resume/delete, batch, cleanup audits
+- [watchfor-alert-routing](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-alert-routing/SKILL.md): channels, contacts, groups, on-call, delivery history
+- [watchfor-game-servers](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-game-servers/SKILL.md): game server monitors, query ports, per-region latency and packet loss
+- [watchfor-browser-checks](https://github.com/watchfor-io/agent-toolkit/blob/main/skills/watchfor-browser-checks/SKILL.md): Playwright browser checks and Core Web Vitals
+
+## Manifests
+
+- [.claude-plugin/plugin.json](https://github.com/watchfor-io/agent-toolkit/blob/main/.claude-plugin/plugin.json) and [marketplace.json](https://github.com/watchfor-io/agent-toolkit/blob/main/.claude-plugin/marketplace.json): Claude Code
+- [.cursor-plugin/plugin.json](https://github.com/watchfor-io/agent-toolkit/blob/main/.cursor-plugin/plugin.json): Cursor
+- [plugin.json](https://github.com/watchfor-io/agent-toolkit/blob/main/plugin.json), [mcp.json](https://github.com/watchfor-io/agent-toolkit/blob/main/mcp.json), [.codex-plugin/plugin.json](https://github.com/watchfor-io/agent-toolkit/blob/main/.codex-plugin/plugin.json): Agent Plugins / Codex
+- [server.json](https://github.com/watchfor-io/agent-toolkit/blob/main/server.json): MCP Registry entry io.watchfor/watchfor
+
+## WatchFor
+
+- [llms.txt](https://watchfor.io/llms.txt): the product overview for language models
+- [agents.md](https://watchfor.io/agents.md): agent quickstart
+- [OpenAPI](https://watchfor.io/openapi.json) · [MCP docs](https://watchfor.io/docs/api/mcp) · [Authentication](https://watchfor.io/docs/api/authentication)
