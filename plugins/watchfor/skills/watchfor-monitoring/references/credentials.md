@@ -11,7 +11,10 @@ HTTP/API request bodies also read back redacted.
 - To keep a stored value on `update_monitor`, omit it or send `"[redacted]"`
   / `""`. `null` removes it. Never save the mask as a real value.
 - Moving a check to another host, port, scheme or TLS mode (or changing the
-  login it belongs to) needs the credential again in the same call.
+  login it belongs to), or setting `verifyTls: false`, needs the credential
+  again in the same call (else 400 "Re-enter the …"). Ask the user which
+  organization secret holds it (below) - never guess it or reuse another
+  value.
 - Never put a login in the target URL (`https://user:pass@host` is a 400);
   use `authUsername` / `authPassword`, `bearerToken` or headers.
 

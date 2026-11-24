@@ -16,8 +16,10 @@ a slot in the plan's test runs per hour.
    comes from `process.env.TARGET_URL`; credentials from
    `process.env.NAME` - never inline a password.
 2. `test_playwright_script` (write scope; REST `POST /api/v1/playwright/test-runs`)
-   with `script` and `target` - runs it once without saving. A script error
-   (bad import, no test) comes back at once as a 400 naming the line.
+   with `script` and `target` (optional `location_id`: a location with
+   `browser: true`; omitted = the nearest) - runs it once without saving.
+   A script error (bad import, no test) comes back at once as a 400 naming
+   the line.
 3. Still running? Poll `get_playwright_run` with `test_run_id`.
 4. Failed? Read the failed step, its error and code frame, console errors
    and failed requests, fix the script and test again (at most about five

@@ -65,8 +65,9 @@ content. `accept_integrity_baseline` with `fresh: true` checks the pages
 first and accepts that check (without `fresh` the pre-release state would
 become the baseline); `pages` limits it to some pages. `status: "pending"`
 = still checking, it finishes on its own. `get_integrity_baseline` shows
-when each page was last accepted. Open integrity incidents resolve once
-nothing else differs.
+when each page was last accepted and, in `fresh_accept`, how the latest
+fresh accept ended (`pending`, `accepted`, `expired`, `failed`). Open
+integrity incidents resolve once nothing else differs.
 
 Never accept unreviewed security findings (new script source, changed
 third-party code, new form target) without the user's explicit
