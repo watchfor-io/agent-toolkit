@@ -6,7 +6,7 @@ Agent-facing tooling for **[WatchFor](https://watchfor.io)** — uptime & infras
 
 WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP servers, game servers, scripted browser journeys (Playwright) and Linux servers from 20 locations across 7 world regions, with **multi-location confirmed alerting**: a failure is only declared *Down* once several locations agree, so alerts reflect real outages rather than one bad network path.
 
-This repository is a plugin for **Claude Code**, **Cursor** and **Codex**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly. The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor and Codex load the same skills from there.
+This repository is a plugin for **Claude Code**, **Cursor** and **Codex**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly, and in claude.ai the WatchFor connector is [available in the Claude directory](https://claude.ai/directory/connectors/watchfor). The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor and Codex load the same skills from there.
 
 ## Install
 
@@ -52,7 +52,7 @@ codex mcp login watchfor --scopes read,write,offline_access
 
 | Client | How |
 | --- | --- |
-| claude.ai, Claude Desktop | Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp` |
+| claude.ai, Claude Desktop, mobile | [Available in the Claude directory](https://claude.ai/directory/connectors/watchfor): open Connectors, search for **WatchFor** and select **Connect to Claude**. Or Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp` |
 | VS Code | `.vscode/mcp.json`: `{ "servers": { "watchfor": { "type": "http", "url": "https://watchfor.io/api/mcp" } } }` |
 | Any client with remote OAuth | Server URL `https://watchfor.io/api/mcp` (Streamable HTTP); it discovers the authorization server from the first `401` |
 | Clients without OAuth | Add the header `Authorization: Bearer wf_live_…` |
