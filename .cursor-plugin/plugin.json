@@ -1,0 +1,45 @@
+{
+	"name": "watchfor",
+	"displayName": "WatchFor",
+	"publisher": "WatchFor",
+	"version": "1.1.0",
+	"description": "Uptime & infrastructure monitoring for AI agents: create and tune monitors for websites, APIs, SSL, DNS, cron jobs, MCP servers, game servers and Playwright journeys (31 monitor types), triage incidents with multi-location evidence, run live diagnostics from 20 locations, and manage maintenance, status pages, alert routing and reliability reports on watchfor.io.",
+	"author": {
+		"name": "WatchFor",
+		"email": "hello@watchfor.io"
+	},
+	"homepage": "https://watchfor.io/docs/api/mcp",
+	"repository": "https://github.com/watchfor-io/agent-toolkit",
+	"license": "MIT",
+	"logo": "assets/logo.png",
+	"keywords": [
+		"uptime-monitoring",
+		"monitoring",
+		"incidents",
+		"ssl",
+		"dns",
+		"mcp",
+		"observability",
+		"alerting",
+		"diagnostics",
+		"a2a",
+		"hosts",
+		"server-monitoring",
+		"defacement-monitoring",
+		"playwright-monitoring",
+		"synthetic-monitoring",
+		"game-server-monitoring",
+		"incident-response",
+		"status-page",
+		"heartbeat",
+		"cron-monitoring"
+	],
+	"category": "monitoring",
+	"skills": "./skills/",
+	"rules": "./rules/",
+	"mcpServers": {
+		"watchfor": {
+			"url": "https://watchfor.io/api/mcp"
+		}
+	}
+}

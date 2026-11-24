@@ -1,0 +1,54 @@
+---
+description: Conventions for WatchFor (watchfor.io) monitoring tools - apply whenever a tool from the watchfor MCP server is used or the user asks about uptime monitors, incidents, alerts, status pages or live diagnostics on WatchFor.
+alwaysApply: false
+---
+
+# WatchFor conventions
+
+Apply these whenever you call a tool from the `watchfor` MCP server
+(`https://watchfor.io/api/mcp`). The skills under `skills/` hold the full
+workflows; these are the rules that keep every call correct.
+
+## Status words
+
+- **Down** = confirmed from several locations; an incident is open. Treat it
+  as real.
+- **Degraded** = a failure not yet confirmed (often one location). Never
+  report it as an outage or page anyone over it.
+- Uptime counts confirmed critical incidents only; maintenance windows and
+  incidents marked as false positives are excluded.
+
+## Before you write
+
+- Start with `get_summary` for "what's going on".
+- Before `create_monitor` or `create_alert_rule`, call `get_monitor_types`
+  with the `type` - it is the only source of target formats, config fields
+  and metric strings. Never guess an enum or a metric.
+- Look for an existing monitor (`list_monitors` with `q`) before creating
+  one; ask before creating a duplicate.
+- `delete_monitor`, bulk deletes and `reset_monitor_history` are
+  irreversible. Show what would go and wait for an explicit yes.
+- `run_diagnostic` / `diagnose_target` send real traffic and spend a plan
+  allowance; run them when they answer the user's question, not in loops.
+
+## Reading answers
+
+- Errors are JSON `{"error": {"code", "message"}}` and name the allowed
+  values: fix the named field and retry once. An unknown field is a 400
+  naming it.
+- A diagnostic with `success: false` is a finding (NXDOMAIN, closed port,
+  expired certificate) - report it, don't retry it.
+- `has_notification_route: false` on a monitor means an incident would
+  notify nobody - say so.
+- Credentials read back as `"[redacted]"`. Never ask the user to paste a
+  secret into the chat; secrets go in Settings → Variables & secrets and
+  are referenced as `{{NAME}}` (HTTP/API/MCP checks) or
+  `process.env.NAME` (Playwright).
+- 429 → wait `Retry-After` seconds.
+
+## Dashboard-only
+
+Notification channel setup, on-call schedules and escalation policies,
+muting a monitor, host enrolment, status-page components after creation.
+A field for one of them is a 400 that says so - tell the user where to
+change it instead of retrying.

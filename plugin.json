@@ -1,8 +1,8 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "watchfor",
-	"version": "1.0.0",
-	"description": "Uptime & infrastructure monitoring for AI agents — check what's down, run live diagnostics from 20 locations (DNS, propagation, TLS, mail servers, headers, ping, traceroute, ports), diagnose incidents, and manage monitors for websites, APIs, SSL, DNS, cron jobs, MCP servers, game servers and Playwright browser journeys via watchfor.io.",
+	"version": "1.1.0",
+	"description": "Uptime & infrastructure monitoring for AI agents: create and tune monitors for websites, APIs, SSL, DNS, cron jobs, MCP servers, game servers and Playwright journeys (31 monitor types), triage incidents with multi-location evidence, run live diagnostics from 20 locations, and manage maintenance, status pages, alert routing and reliability reports on watchfor.io.",
 	"author": {
 		"name": "WatchFor",
 		"email": "hello@watchfor.io",
@@ -27,6 +27,10 @@
 		"defacement-monitoring",
 		"playwright-monitoring",
 		"synthetic-monitoring",
-		"game-server-monitoring"
+		"game-server-monitoring",
+		"incident-response",
+		"status-page",
+		"heartbeat",
+		"cron-monitoring"
 	]
 }
