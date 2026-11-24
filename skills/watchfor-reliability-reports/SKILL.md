@@ -19,7 +19,9 @@ MCP server `https://watchfor.io/api/mcp` (OAuth 2.1 or
 1. `get_summary` — current state (up/down counts, health score) as the
    headline.
 2. `get_incident_stats` with `period` (`24h`, `7d`, `30d`) — totals by
-   severity, MTTR, MTBF and the most unstable monitors.
+   severity, MTTR, MTBF and the most unstable monitors. For a chart use
+   `counts[]`: order and plot by `bucket_start` (ISO); `bucket` is only a
+   label ("Nov 13", "20:00") without a year.
 3. Per key monitor: `get_monitor_uptime` with the same period — uptime %
    (maintenance windows are already excluded from uptime).
 4. `list_incidents` for the period — durations and the rules that fired;

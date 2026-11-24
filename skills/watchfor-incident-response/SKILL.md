@@ -19,7 +19,9 @@ Acknowledge/resolve need `write` scope.
 
 1. `get_summary` — counts by status + active incidents in one call.
 2. `list_incidents` `status=firing` — each incident carries the **rule that
-   fired** (metric, operator, threshold), severity and duration.
+   fired** (metric, operator, threshold), severity and duration, and
+   `also_failing`: the monitor's other rules the same failed checks tripped
+   (one failed check opens one incident) — the same cause, not more outages.
 3. For each affected monitor: `get_monitor_checks` with `success=false` —
    failing probes with per-location error detail (timeouts vs 5xx vs DNS
    failures tell different stories). `get_check_details` with a check's

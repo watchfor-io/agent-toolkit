@@ -55,7 +55,9 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
 2. `list_locations` for location ids. `get_plan` shows the plan's limits
    (`-1` = unlimited, `0` = feature off) next to live usage.
 3. `create_monitor` (write scope) — interval is seconds (at most 86400),
-   validated against the plan minimum; `config` is checked with the
+   validated against the plan minimum (omitted: the dashboard's default
+   for the type); settings left out of `config` get the dashboard's
+   defaults, like a monitor made there; `config` is checked with the
    dashboard's rules (a bad value is a 400 naming `config.<field>` — fix that
    field and retry). Credentials (mailbox/FTP passwords, HTTP auth
    passwords, bearer tokens, `Authorization` / `Cookie` / `X-API-Key`
@@ -63,14 +65,22 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
    (or send the mask back) to keep the stored value, and never save the
    mask as a value. To share a token across checks, ask the user to add it
    as an org secret (Settings → Variables) and reference it as `{{NAME}}`
-   in the auth field, header value or request body. Moving a check to
-   another host needs the credential again. The response lists any config
+   in the auth field, header value or request body. Never put a login in
+   the target (`https://user:pass@host`) — it is a 400; use `authUsername`
+   / `authPassword` (or the bearer token / headers for MCP). Moving a check
+   to another host needs the credential again. The response lists any config
    keys it did not recognise in `ignored_config_keys` — fix them and update,
    don't assume they were applied (unknown top-level fields are a 400).
    A new heartbeat (cron) monitor waits for its first ping before missed-ping
-   alerts start — give the user its ping URL.
+   alerts start — give the user its ping URL. Afterwards `get_monitor`'s
+   `latest.next_expected_at` says when the next ping is due (cron: the next
+   slot in its time zone), and `get_monitor_checks` marks each heartbeat
+   row with `event` — a `start` means a run began, not that it finished.
 4. Suggest alert rules using metric strings from step 1; create with
-   `create_alert_rule` after the user confirms. `list_alert_rules` shows a
+   `create_alert_rule` after the user confirms. A non-empty `warnings` in
+   the answer means the rule was saved but can't fire yet (a region the
+   monitor isn't checked from, a setting that is off) — tell the user.
+   `list_alert_rules` shows a
    monitor's rules (system defaults + custom); `delete_alert_rule` removes a
    custom one — a system default can't be deleted (403), disable it with
    `update_alert_rule` `enabled: false`.
@@ -129,9 +139,10 @@ REST alternative: `https://watchfor.io/api/v1` — same auth, OpenAPI 3.1 at
   (checks still recorded). Omit for all regions; on update `null` or `[]`
   resets. Every other rule — Offline first — is judged from every region:
   `regions` there is refused with 400. Without `failure_threshold` a rule
-  takes the monitor's `confirmationThreshold`; with none set, a
-  network-distance rule confirms after 3 checks (both levels), any other
-  after 1.
+  takes the monitor's `confirmationThreshold`; with none set, the count the
+  Alerting tab gives it: a network-distance rule 3 (both levels), a card
+  with its own count that count (Domain Expiry, certificate expiry, RBL
+  listing: 1), any other rule the type's default (3 on most types).
 - Don't guess network-distance thresholds: `get_suggested_thresholds` (REST
   `GET /v1/monitors/{id}/suggested-thresholds`, read-only; `metric` = a
   `region_scoped` metric of the monitor, or `latency` / `packet_loss` /
