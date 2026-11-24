@@ -1,6 +1,6 @@
 {
 	"name": "watchfor",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Uptime & infrastructure monitoring for AI agents: create and tune monitors for websites, APIs, SSL, DNS, cron jobs, MCP servers, game servers and Playwright journeys (31 monitor types), triage incidents with multi-location evidence, run live diagnostics from 20 locations, and manage maintenance, status pages, alert routing and reliability reports on watchfor.io.",
 	"author": {
 		"name": "WatchFor",
@@ -32,7 +32,7 @@
 		"heartbeat",
 		"cron-monitoring"
 	],
-	"skills": "./skills/",
+	"skills": "./plugins/watchfor/skills/",
 	"mcpServers": "./.mcp.json",
 	"interface": {
 		"displayName": "WatchFor",
@@ -60,7 +60,7 @@
 	},
 	"extensions": {
 		"com.openai": {
-			"onboardingSkill": "./skills/watchfor-setup/SKILL.md",
+			"onboardingSkill": "./plugins/watchfor/skills/watchfor-setup/SKILL.md",
 			"review": {
 				"test_cases": {
 					"positive": [

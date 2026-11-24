@@ -78,17 +78,18 @@ production shapes.
 | Docs MCP server | `https://watchfor.io/api/docs-mcp` | read-only `list_docs`/`search_docs`/`search_blog`/`read_doc`, no auth |
 | A2A agent | `https://watchfor.io/api/a2a` | 19 skills; [Agent Card](https://watchfor.io/.well-known/agent-card.json) |
 | Live diagnostics | `GET https://watchfor.io/api/v1/diagnostics` | 27 on-demand checks from the probe fleet (incl. `game-server-check`: players, map, version and ping of a game server from three regions; `mail-server-check`: an A+–F grade per mail server, optional `services`; `dns-health`; `php-version-checker`: the PHP version a site reveals vs php2shell, end of life and CVEs; `software-exposure-checker`: every version a site reveals, outdated components and known CVEs); graded checks return `grade` (letter, rules version, `capped_by` with fixes); run one with `POST /v1/diagnostics/{slug}` (top-level `success: false` + `error` means the check found a problem — NXDOMAIN, expired certificate, unreachable host; details in `result`), or bundle with `POST /v1/diagnostics/diagnose-target`. MCP: `list_diagnostics`, `run_diagnostic`, `diagnose_target` |
-| Terminal (no auth) | `curl https://watchfor.io/<command>/<target>` | the free checks from a shell — `?json` for the full result (200 passed · 422 found a problem · 429 limit, `Retry-After`); `curl https://watchfor.io/help?json` lists every command; anonymous free-tool limits |
+| Terminal (no auth) | `https://watchfor.io/<command>/<target>` | the free checks over plain HTTPS from a shell — `?json` for the full result (200 passed · 422 found a problem · 429 limit, `Retry-After`); `/help?json` lists every command; anonymous free-tool limits; commands and examples at <https://watchfor.io/terminal> |
 | Monitor-type catalog | `GET https://watchfor.io/api/v1/meta/monitor-types` | exact metric strings for alert rules — **read before creating monitors or rules** |
 
-SDKs: `npm install watchfor` · `pip install watchfor` · `gem install watchfor`
-(each ships a `watchfor` CLI).
+SDKs for TypeScript, Python and Ruby (each ships a `watchfor` CLI): install
+steps at <https://watchfor.io/docs/api#sdks--cli>.
 
 Plugins and skills: <https://github.com/watchfor-io/agent-toolkit> is a
 Claude Code, Cursor and Codex plugin (the MCP server + eleven skills:
 setup, monitoring, incident response, diagnostics, maintenance, status
 pages, reliability reports, bulk operations, alert routing, game servers,
-browser checks). Skills only: `npx skills add watchfor-io/agent-toolkit` or
+browser checks). Skills only: install them from that repository with the
+skills CLI (<https://watchfor.io/docs/api/mcp#agent-skills>), or read
 <https://watchfor.io/.well-known/agent-skills/index.json>.
 
 ## First calls

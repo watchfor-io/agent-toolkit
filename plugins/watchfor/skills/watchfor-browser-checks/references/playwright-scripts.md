@@ -32,6 +32,10 @@
 
 ## Example
 
+`YOUR_LOGIN_EMAIL` and `YOUR_LOGIN_PASSWORD` stand for the names of two
+organization secrets (Settings → Variables & secrets); use the names the
+user created.
+
 ```ts
 import { test, expect } from '@playwright/test';
 
@@ -42,8 +46,8 @@ test('customer can sign in and see orders', async ({ page }) => {
   });
 
   await test.step('Sign in', async () => {
-    await page.getByLabel('Email').fill(process.env.LOGIN_EMAIL!);
-    await page.getByLabel('Password').fill(process.env.LOGIN_PASSWORD!);
+    await page.getByLabel('Email').fill(process.env.YOUR_LOGIN_EMAIL!);
+    await page.getByLabel('Password').fill(process.env.YOUR_LOGIN_PASSWORD!);
     await page.getByRole('button', { name: 'Sign in' }).click();
   });
 
@@ -58,7 +62,7 @@ With 2FA, store the TOTP seed as a secret and generate the code:
 
 ```ts
 import * as OTPAuth from 'otpauth';
-const totp = new OTPAuth.TOTP({ secret: process.env.LOGIN_TOTP_SECRET! });
+const totp = new OTPAuth.TOTP({ secret: process.env.YOUR_TOTP_SEED! });
 await page.getByLabel('Code').fill(totp.generate());
 ```
 

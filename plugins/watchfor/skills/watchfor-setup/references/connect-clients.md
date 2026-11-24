@@ -30,11 +30,12 @@ claude mcp add --transport http watchfor https://watchfor.io/api/mcp
 ```
 
 Headless (`claude -p`, CI) cannot open a browser: sign in once
-interactively, or use an API key:
+interactively, or use an API key (replace `YOUR_API_KEY` with a key from
+Settings → API keys):
 
 ```bash
 claude mcp add --transport http watchfor https://watchfor.io/api/mcp \
-  --header "Authorization: Bearer $WATCHFOR_API_KEY"
+  --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ## Cursor
@@ -59,8 +60,9 @@ codex mcp login watchfor --scopes read,write,offline_access
 ```
 
 `offline_access` asks for a refresh token, so the sign-in survives the
-1-hour access token. With a key, set `bearer_token_env_var = "WATCHFOR_API_KEY"`
-under `[mcp_servers.watchfor]` in `~/.codex/config.toml`.
+1-hour access token. With a key instead, add
+`http_headers = { Authorization = "Bearer YOUR_API_KEY" }` under
+`[mcp_servers.watchfor]` in `~/.codex/config.toml`.
 
 ## claude.ai and Claude Desktop
 
@@ -86,7 +88,7 @@ product server when the agent should look up how WatchFor works.
 
 - REST: `https://watchfor.io/api/v1` with `Authorization: Bearer wf_live_...`
   (OpenAPI: `https://watchfor.io/openapi.json`).
-- SDKs and CLI: `npm install watchfor` · `pip install watchfor` ·
-  `gem install watchfor`; `watchfor --help`.
+- SDKs for TypeScript, Python and Ruby, each with a `watchfor` CLI:
+  install steps at <https://watchfor.io/docs/api#sdks--cli>.
 - A2A agent: `https://watchfor.io/api/a2a`, Agent Card at
   `https://watchfor.io/.well-known/agent-card.json`.

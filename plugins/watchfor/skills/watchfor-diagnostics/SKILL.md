@@ -77,11 +77,10 @@ Something that should be watched continuously belongs in a monitor
 
 ## No key: the terminal
 
-The same free checks run anonymously from a shell:
-`curl https://watchfor.io/<command>/<target>` (`tls/github.com`,
-`dns/example.com`, `mtr/1.1.1.1`, `email/example.com`, `audit/example.com`).
-Add `?json` for the full result (200 passed, 422 found a problem, 429
-limit with `Retry-After`); `curl https://watchfor.io/help?json` lists every
-command. Anonymous free-tool limits apply.
+The same free checks (TLS, DNS, traceroute, e-mail, a whole-site audit)
+also answer plain HTTPS requests from a shell without a key, with honest
+status codes (200 passed, 422 found a problem, 429 limit with
+`Retry-After`) and a JSON form. The commands and their output are listed at
+<https://watchfor.io/terminal>. Anonymous free-tool limits apply.
 
 Docs: <https://watchfor.io/docs/api/diagnostics> · <https://watchfor.io/terminal>
