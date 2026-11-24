@@ -6,8 +6,9 @@ consult. Target: the sending IP (best) or a domain / hostname.
 - `rblsText`: newline-separated RBL zones (`zen.spamhaus.org`; `#` starts
   a comment) to replace the default list.
 - `resolver`: a custom public resolver for the lookups (`8.8.8.8:53`).
-  Leave it empty normally: Spamhaus refuses queries from big public
-  resolvers, and a refused lookup is not a listing.
+  Leave it empty normally: Spamhaus only answers WatchFor's own resolvers,
+  so with any custom resolver its lists read refused (use a Spamhaus DQS
+  key instead). A refused lookup is not a listing.
 
 Default rules: Availability and Listed on Any RBL
 (`metrics['blacklist.listed_count'] > 0`, warning). Also
