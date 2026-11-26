@@ -90,10 +90,10 @@ confirmation counts, per-region rules and suggested values:
 
 ## Servers (hosts)
 
-Hosts are Linux servers running the open-source watchfor-agent (enrolled
-in the dashboard). `list_hosts`, `get_host` and `get_host_metrics` answer
-"is the server up" and "was CPU high last night" from data:
-[references/hosts.md](references/hosts.md).
+Hosts are Linux servers running the open-source watchfor-agent (added in
+the dashboard or with REST `POST /api/v1/hosts`). `list_hosts`, `get_host`
+and `get_host_metrics` answer "is the server up" and "was CPU high last
+night" from data: [references/hosts.md](references/hosts.md).
 
 ## Rules
 

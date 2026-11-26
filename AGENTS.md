@@ -108,7 +108,7 @@ skills CLI (<https://watchfor.io/docs/api/mcp#agent-skills>), or read
   checked with the dashboard's rules: a bad value is a `400` naming
   `config.<field>`.
 - A few settings are dashboard-only — notification channel setup, on-call
-  schedules, muting a monitor's alerts, host enrolment and more
+  schedules, muting a monitor's alerts, renaming a host and more
   ([list](https://watchfor.io/docs/api#dashboard-only)); a field for one
   of them is a `400` that says so. Tell the user where to change it.
 - `delete_monitor` / `DELETE /monitors/{id}` is **irreversible** (removes
