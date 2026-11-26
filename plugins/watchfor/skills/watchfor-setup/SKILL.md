@@ -78,7 +78,7 @@ change monitors), `watchfor-incident-response` (something is down),
   allowed values. Fix the field it names and retry - don't guess enums.
 - An unknown field is a 400 naming it, never silently dropped. A few
   settings are dashboard-only (notification channel setup, on-call
-  schedules, muting alerts, host enrolment); a field for one is a 400 that
+  schedules, muting alerts, renaming a host); a field for one is a 400 that
   says so - tell the user where to change it.
 - A per-plan request budget per credential (`get_plan` →
   `api_requests_per_minute`), shared by REST, MCP and A2A. On 429 wait

@@ -1,8 +1,11 @@
 # Servers (hosts)
 
-A host is a Linux server running the open-source watchfor-agent. Enrolling,
-renaming, rotating the token and revoking are dashboard-only (Hosts → New
-host); everything after that is readable.
+A host is a Linux server running the open-source watchfor-agent. Adding a
+host, rotating its token and removing it are REST calls (no MCP tools):
+`POST /api/v1/hosts` returns the agent token once - the installer takes it
+from `WATCHFOR_TOKEN` - `POST /api/v1/hosts/{id}/rotate-token` and
+`DELETE /api/v1/hosts/{id}`; owners and admins, write scope. Renaming is
+dashboard-only. Everything about a host is readable.
 
 - `list_hosts` (REST `GET /api/v1/hosts?status=offline`) - each host's
   liveness: `online`; `stale` = no batch for three push intervals (at
