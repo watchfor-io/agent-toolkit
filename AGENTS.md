@@ -74,7 +74,7 @@ production shapes.
 | Surface | URL | Notes |
 | --- | --- | --- |
 | REST API | `https://watchfor.io/api/v1` | [OpenAPI 3.1](https://watchfor.io/openapi.json), cursor pagination, `Idempotency-Key` on POSTs, JSON errors |
-| MCP server | `https://watchfor.io/api/mcp` | 64 tools + resources + prompts; anonymous `initialize`/`tools/list` |
+| MCP server | `https://watchfor.io/api/mcp` | 77 tools + resources + prompts; anonymous `initialize`/`tools/list` |
 | Docs MCP server | `https://watchfor.io/api/docs-mcp` | read-only `list_docs`/`search_docs`/`search_blog`/`read_doc`, no auth |
 | A2A agent | `https://watchfor.io/api/a2a` | 19 skills; [Agent Card](https://watchfor.io/.well-known/agent-card.json) |
 | Live diagnostics | `GET https://watchfor.io/api/v1/diagnostics` | 27 on-demand checks from the probe fleet (incl. `game-server-check`: players, map, version and ping of a game server from three regions; `mail-server-check`: an A+–F grade per mail server, optional `services`; `dns-health`; `php-version-checker`: the PHP version a site reveals vs php2shell, end of life and CVEs; `software-exposure-checker`: every version a site reveals, outdated components and known CVEs); graded checks return `grade` (letter, rules version, `capped_by` with fixes); run one with `POST /v1/diagnostics/{slug}` (top-level `success: false` + `error` means the check found a problem — NXDOMAIN, expired certificate, unreachable host; details in `result`), or bundle with `POST /v1/diagnostics/diagnose-target`. MCP: `list_diagnostics`, `run_diagnostic`, `diagnose_target` |

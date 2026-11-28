@@ -14,7 +14,7 @@
 - [watchfor-incident-response](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-incident-response/SKILL.md): triage, root cause, acknowledge/resolve, post-mortems
 - [watchfor-diagnostics](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-diagnostics/SKILL.md): live checks from the probe fleet, graded A+ to F
 - [watchfor-maintenance](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-maintenance/SKILL.md): maintenance windows, pausing, release markers, integrity baselines
-- [watchfor-status-pages](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-status-pages/SKILL.md): status pages and incident announcements
+- [watchfor-status-pages](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-status-pages/SKILL.md): status pages, their components and incident announcements
 - [watchfor-reliability-reports](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-reliability-reports/SKILL.md): uptime, SLA, MTTR/MTBF, report emails
 - [watchfor-bulk-operations](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-bulk-operations/SKILL.md): bulk pause/resume/delete, batch, cleanup audits
 - [watchfor-alert-routing](https://github.com/watchfor-io/agent-toolkit/blob/main/plugins/watchfor/skills/watchfor-alert-routing/SKILL.md): channels, contacts, groups, on-call, delivery history

@@ -1,9 +1,20 @@
 {
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-	"mcpServers": {
-		"watchfor": {
-			"type": "streamable-http",
-			"url": "https://watchfor.io/api/mcp"
-		}
-	}
+	"name": "WatchFor",
+	"description": "Uptime & infrastructure monitoring MCP server — 77 tools over monitors and their checks, Playwright browser checks (test runs and run results), hosts (servers running watchfor-agent), live diagnostics from the probe fleet, alert rules, incidents, maintenance windows, contacts, notification channels and history, status pages and announcements, on-call and the org audit trail (results carry the same detail the dashboard shows), plus reference resources (monitor-type catalog, OpenAPI spec) and prompt templates (diagnose, set up a monitor, reliability report).",
+	"endpoint": "https://watchfor.io/api/mcp",
+	"url": "https://watchfor.io/api/mcp",
+	"transport": "streamable-http",
+	"authentication": {
+		"type": "none",
+		"description": "Discovery is anonymous: initialize, tools/list and ping require no credential — connect and inspect freely. Only tool CALLS need auth (see toolCallAuthentication)."
+	},
+	"toolCallAuthentication": {
+		"type": "oauth2",
+		"description": "Tool calls require a WatchFor API key (Settings -> API keys) as Authorization: Bearer wf_live_..., or an OAuth 2.1 access token (MCP authorization spec: Client ID Metadata Documents or dynamic client registration + PKCE + user consent, no manual key).",
+		"authorization_server": "https://watchfor.io/.well-known/oauth-authorization-server",
+		"fallback": "bearer",
+		"documentation": "https://watchfor.io/docs/api/authentication"
+	},
+	"documentation": "https://watchfor.io/docs/api/mcp",
+	"openapi": "https://watchfor.io/openapi.json"
 }

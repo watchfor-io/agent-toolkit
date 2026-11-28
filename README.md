@@ -85,7 +85,7 @@ Agents that load skills without a plugin can install them from this repository w
 | [`watchfor-incident-response`](./plugins/watchfor/skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
 | [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 27 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](./plugins/watchfor/skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
-| [`watchfor-status-pages`](./plugins/watchfor/skills/watchfor-status-pages/SKILL.md) | What customers see; creating pages, posting and updating incident announcements |
+| [`watchfor-status-pages`](./plugins/watchfor/skills/watchfor-status-pages/SKILL.md) | What customers see; creating and editing pages, components and third-party mirrors; posting, updating and editing incident announcements |
 | [`watchfor-reliability-reports`](./plugins/watchfor/skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |
 | [`watchfor-bulk-operations`](./plugins/watchfor/skills/watchfor-bulk-operations/SKILL.md) | Pausing, resuming or deleting many monitors, batch calls, cleanup audits |
 | [`watchfor-alert-routing`](./plugins/watchfor/skills/watchfor-alert-routing/SKILL.md) | Who gets paged, why an alert didn't arrive, contacts, groups and on-call |
@@ -120,8 +120,8 @@ Monitors, alert rules, incidents, status pages, maintenance windows, reports and
 
 All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan rate limits:
 
-- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (93 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
-- **MCP server** (64 tools, Streamable HTTP) — `https://watchfor.io/api/mcp` · [manifest](https://watchfor.io/.well-known/mcp.json)
+- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (101 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
+- **MCP server** (77 tools, Streamable HTTP) — `https://watchfor.io/api/mcp` · [manifest](https://watchfor.io/.well-known/mcp.json)
 - **Documentation MCP server** (read-only, no auth) — `https://watchfor.io/api/docs-mcp`
 - **A2A agent** (19 skills, JSON-RPC) — `https://watchfor.io/api/a2a` · [Agent Card](https://watchfor.io/.well-known/agent-card.json)
 - **No-auth sandbox** — `https://watchfor.io/api/v1/sandbox` (sample data in exact production shapes)
