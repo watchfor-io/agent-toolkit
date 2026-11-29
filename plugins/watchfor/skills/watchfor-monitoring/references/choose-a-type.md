@@ -1,6 +1,6 @@
 # Choose a monitor type
 
-31 types. Pick by what the user wants to know, then read the type with
+32 types. Pick by what the user wants to know, then read the type with
 `get_monitor_types` (`{"type": "<type>"}`). Which types a plan includes,
 and how many of each, is in `get_plan` (`limits.max_monitors_by_type`;
 `0` = not in the plan).
@@ -36,6 +36,7 @@ and how many of each, is in `get_plan` (`limits.max_monitors_by_type`;
 | Is a WebSocket endpoint healthy | `websocket` | `ws://` or `wss://` URL |
 | Can we log in, list and write over FTP / SFTP | `ftp`, `sftp` | domain, IP or `host:port` |
 | Was the domain in a newly reported data breach | `breach` | domain |
+| Is the site on Google's lists of unsafe sites (browser warning) | `safe_browsing` | `https://…` URL |
 
 A Linux server's CPU, memory and disk are not a monitor type: they come
 from hosts running watchfor-agent (see [hosts.md](hosts.md)).
