@@ -14,6 +14,7 @@ Read each with `get_monitor_types` before creating; all take
 | `ftp` | host or `host:port` | `username`, `password`, `secure`, `check_list`, `check_write`, `check_speed` | Availability; Connection Failed; Authentication Failed; List Failed |
 | `sftp` | host or `host:port` | `username`, `password` or `privateKey` (PEM/OpenSSH, no passphrase), `check_*` as FTP | as FTP |
 | `breach` | domain | - | New Breach Within Window (`metrics['breach.last_added_age_hours'] < 48`, fires on one check) |
+| `safe_browsing` | page or site URL | - (leave `locations` out: WatchFor places the check; 6 hours is the fastest interval; paid plans, a few monitors per plan) | Listed by Google Safe Browsing (`metrics['safe_browsing.listed'] >= 1`, critical, fires on one check). A failed lookup is never "not listed" |
 | `browser` | page URL | `preset` `desktop` (default) / `mobile` - fixed after creation | Availability; LCP Poor (> 4000 ms); CLS Poor (> 0.25) |
 
 Notes:

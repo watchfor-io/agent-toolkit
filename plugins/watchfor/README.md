@@ -39,7 +39,7 @@ claude mcp add --transport http watchfor https://watchfor.io/api/mcp --header "A
 | Skill | Use it when |
 | --- | --- |
 | [`watchfor-setup`](skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
-| [`watchfor-monitoring`](skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules for all 31 monitor types, and hosts |
+| [`watchfor-monitoring`](skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules for all 32 monitor types, and hosts |
 | [`watchfor-incident-response`](skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
 | [`watchfor-diagnostics`](skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations: 27 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |

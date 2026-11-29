@@ -83,7 +83,7 @@ Agents that load skills without a plugin can install them from this repository w
 | Skill | Use it when |
 | --- | --- |
 | [`watchfor-setup`](./plugins/watchfor/skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
-| [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 31 monitor types), hosts |
+| [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 32 monitor types), hosts |
 | [`watchfor-incident-response`](./plugins/watchfor/skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
 | [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 27 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](./plugins/watchfor/skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
