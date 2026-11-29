@@ -2,6 +2,8 @@
 
 <a href="https://ora.ai/scan/watchfor.io"><img src="https://ora.ai/api/badge/watchfor.io" alt="ora agent-readiness score" height="76" /></a> <a href="https://is-agentic.com/scan/watchfor.io"><img src="https://watchfor.io/api/badge/is-agentic" alt="is-agentic agent readiness score" height="76" /></a> <a href="https://webmcp.ora.ai/watchfor.io"><img src="https://watchfor.io/api/badge/webmcp" alt="WebMCP audit score" height="76" /></a>
 
+[![WatchFor MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.watchfor/watchfor/badges/score.svg)](https://glama.ai/mcp/connectors/io.watchfor/watchfor)
+
 Agent-facing tooling for **[WatchFor](https://watchfor.io)** — uptime & infrastructure monitoring built to be operated by AI agents as comfortably as by humans.
 
 WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP servers, game servers, scripted browser journeys (Playwright) and Linux servers from 20 locations across 7 world regions, with **multi-location confirmed alerting**: a failure is only declared *Down* once several locations agree, so alerts reflect real outages rather than one bad network path.
