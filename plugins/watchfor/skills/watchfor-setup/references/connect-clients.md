@@ -64,6 +64,18 @@ codex mcp login watchfor --scopes read,write,offline_access
 `http_headers = { Authorization = "Bearer YOUR_API_KEY" }` under
 `[mcp_servers.watchfor]` in `~/.codex/config.toml`.
 
+## OpenClaw
+
+```bash
+openclaw mcp set watchfor '{"url":"https://watchfor.io/api/mcp","transport":"streamable-http","auth":"oauth","oauth":{"scope":"read write offline_access"}}'
+openclaw mcp login watchfor
+```
+
+With a key instead, put `WATCHFOR_API_KEY=wf_live_...` in the Gateway's
+`~/.openclaw/.env` and replace `"auth"` and `"oauth"` with
+`"headers":{"Authorization":"Bearer ${WATCHFOR_API_KEY}"}`. OpenClaw names
+the tools `watchfor__<tool>`; the `minimal` tool profile hides them.
+
 ## claude.ai and Claude Desktop
 
 Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp`,

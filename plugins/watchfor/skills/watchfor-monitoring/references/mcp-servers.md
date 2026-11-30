@@ -1,8 +1,10 @@
 # MCP server monitors (`mcp`)
 
-Protocol-level checks of a remote MCP server: the `initialize` handshake,
-the full `tools/list` inventory and drift. Read-only - it never calls a
-tool.
+Protocol-level checks of a remote MCP server on either protocol
+generation - `server/discover` on the stateless `2026-07-28` revision, or
+the `initialize` handshake on `2025-11-25` and older (negotiated, no
+setting) - then the full `tools/list` inventory and drift. Read-only - it
+never calls a tool.
 
 ## Create
 
@@ -10,8 +12,9 @@ tool.
 - Protected servers: `config.bearerToken` (sent as
   `Authorization: Bearer …`) or `config.requestHeaders`; both write-only
   (see [credentials.md](credentials.md)); `{{NAME}}` reads an org secret.
-- `expectedProtocolVersion` (e.g. `2025-11-25`) pins the version the server
-  must negotiate (Protocol Version Mismatch rule).
+- `expectedProtocolVersion` (e.g. `2025-11-25` or `2026-07-28`) pins the
+  version the server must speak; the check then speaks only that version
+  (Protocol Version Mismatch rule).
 - `trackInventory` (default true) fingerprints tool names, descriptions
   and input schemas every check.
 

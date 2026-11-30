@@ -4,9 +4,16 @@
 	"endpoint": "https://watchfor.io/api/mcp",
 	"url": "https://watchfor.io/api/mcp",
 	"transport": "streamable-http",
+	"protocolVersions": [
+		"2026-07-28",
+		"2025-11-25",
+		"2025-06-18",
+		"2025-03-26",
+		"2024-11-05"
+	],
 	"authentication": {
 		"type": "none",
-		"description": "Discovery is anonymous: initialize, tools/list and ping require no credential — connect and inspect freely. Only tool CALLS need auth (see toolCallAuthentication)."
+		"description": "Discovery is anonymous: initialize, tools/list and ping (or server/discover and tools/list on protocol 2026-07-28) require no credential — connect and inspect freely. Only tool CALLS need auth (see toolCallAuthentication)."
 	},
 	"toolCallAuthentication": {
 		"type": "oauth2",
