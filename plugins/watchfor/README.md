@@ -34,6 +34,34 @@ dashboard under Settings → API keys and put it in place of `YOUR_API_KEY`:
 claude mcp add --transport http watchfor https://watchfor.io/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
+## Hermes Agent
+
+This folder is also a portable [Agent Plugins](https://agent-plugins.org)
+package (`plugin.json`, `mcp.json`, `skills/`) for
+[Hermes Agent](https://hermes-agent.nousresearch.com) 0.22.0 or later:
+
+```bash
+hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable
+```
+
+Hermes loads the eleven skills (as `watchfor:watchfor-setup` and so on) and
+the `watchfor` MCP server, marked `trust: untrusted`: every tool that is not
+annotated read-only asks you before it runs. Agent Plugins has no auth field,
+so turn on sign-in once in `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  watchfor:
+    url: "https://watchfor.io/api/mcp"
+    auth: oauth
+    trust: untrusted
+```
+
+Then run `hermes mcp login watchfor`. The browser opens WatchFor's consent
+screen. Without a browser, use an API key instead: replace `auth: oauth`
+with `headers: { Authorization: "Bearer ${WATCHFOR_API_KEY}" }` and put
+`WATCHFOR_API_KEY=wf_live_...` in `~/.hermes/.env`.
+
 ## Skills
 
 | Skill | Use it when |
@@ -41,7 +69,7 @@ claude mcp add --transport http watchfor https://watchfor.io/api/mcp --header "A
 | [`watchfor-setup`](skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
 | [`watchfor-monitoring`](skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules for all 35 monitor types, and hosts |
 | [`watchfor-incident-response`](skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
-| [`watchfor-diagnostics`](skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations: 27 checks, graded A+ to F where it applies |
+| [`watchfor-diagnostics`](skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations: 29 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
 | [`watchfor-status-pages`](skills/watchfor-status-pages/SKILL.md) | What customers see: creating pages, posting and updating incident announcements |
 | [`watchfor-reliability-reports`](skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |

@@ -8,7 +8,7 @@ Agent-facing tooling for **[WatchFor](https://watchfor.io)** — uptime & infras
 
 WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP servers, game servers, scripted browser journeys (Playwright) and Linux servers from 20 locations across 7 world regions, with **multi-location confirmed alerting**: a failure is only declared *Down* once several locations agree, so alerts reflect real outages rather than one bad network path.
 
-This repository is a plugin for **Claude Code**, **Cursor** and **Codex**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly, and in claude.ai the WatchFor connector is [available in the Claude directory](https://claude.ai/directory/connectors/watchfor). The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor and Codex load the same skills from there.
+This repository is a plugin for **Claude Code**, **Cursor**, **Codex** and **Hermes Agent**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly, and in claude.ai the WatchFor connector is [available in the Claude directory](https://claude.ai/directory/connectors/watchfor). The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor and Codex load the same skills from there.
 
 ## Install
 
@@ -50,6 +50,14 @@ codex mcp add watchfor --url https://watchfor.io/api/mcp
 codex mcp login watchfor --scopes read,write,offline_access
 ```
 
+### Hermes Agent
+
+```bash
+hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable
+```
+
+[Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so write calls ask first. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
+
 ### Other MCP clients
 
 | Client | How |
@@ -85,7 +93,7 @@ Agents that load skills without a plugin can install them from this repository w
 | [`watchfor-setup`](./plugins/watchfor/skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
 | [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 35 monitor types), hosts |
 | [`watchfor-incident-response`](./plugins/watchfor/skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
-| [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 27 checks, graded A+ to F where it applies |
+| [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 29 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](./plugins/watchfor/skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
 | [`watchfor-status-pages`](./plugins/watchfor/skills/watchfor-status-pages/SKILL.md) | What customers see; creating and editing pages, components and third-party mirrors; posting, updating and editing incident announcements |
 | [`watchfor-reliability-reports`](./plugins/watchfor/skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |
@@ -111,7 +119,8 @@ Each skill is a short `SKILL.md` with the workflow; details load from its `refer
 | [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Claude Code marketplace (`watchfor@watchfor`), pointing at `plugins/watchfor` |
 | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`rules/watchfor.mdc`](./rules/watchfor.mdc) | Cursor plugin manifest and rule (conventions for WatchFor tool calls) |
 | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) · [`.mcp.json`](./.mcp.json) · [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) | Codex plugin manifest with the OpenAI listing metadata, its MCP server and the Codex repo marketplace |
-| [`mcp.json`](./mcp.json) | Portable MCP config ([Agent Plugins](https://agent-plugins.org) MCP schema) for any host |
+| [`plugins/watchfor/plugin.json`](./plugins/watchfor/plugin.json) · [`plugins/watchfor/mcp.json`](./plugins/watchfor/mcp.json) | Portable [Agent Plugins](https://agent-plugins.org) manifest and MCP config for `plugins/watchfor/` (used by Hermes Agent) |
+| [`mcp.json`](./mcp.json) | MCP server card for any host (same as [`/.well-known/mcp.json`](https://watchfor.io/.well-known/mcp.json)) |
 | [`server.json`](./server.json) | [MCP Registry](https://registry.modelcontextprotocol.io) entry `io.watchfor/watchfor` |
 | [`AGENTS.md`](./AGENTS.md) · [`llms.txt`](./llms.txt) | Instructions and an index for agents reading this repo |
 | [`assets/`](./assets) | Logo for the Cursor and Codex listings |
