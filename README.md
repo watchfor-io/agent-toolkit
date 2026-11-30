@@ -83,7 +83,7 @@ Agents that load skills without a plugin can install them from this repository w
 | Skill | Use it when |
 | --- | --- |
 | [`watchfor-setup`](./plugins/watchfor/skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
-| [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 32 monitor types), hosts |
+| [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 35 monitor types), hosts |
 | [`watchfor-incident-response`](./plugins/watchfor/skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
 | [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 27 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](./plugins/watchfor/skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
@@ -132,7 +132,7 @@ All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan 
 
 ### Live diagnostics
 
-Agents can also *investigate*, not just read: 27 on-demand checks run from the probe
+Agents can also *investigate*, not just read: 29 on-demand checks run from the probe
 fleet — DNS, DNS propagation, DNS health, TLS grade, mail server grade (SMTP, IMAP, POP3), PHP
 version (php2shell, end of life, CVEs), software exposure (versions a site reveals, outdated
 components, known CVEs), game server status (players, map and ping from three regions), HTTP headers, ping, traceroute, ports,

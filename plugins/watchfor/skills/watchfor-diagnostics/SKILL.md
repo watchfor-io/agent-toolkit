@@ -8,7 +8,7 @@ description: Runs WatchFor (watchfor.io) live diagnostics against any public hos
 An agent can reason about a website; it has no machine in Singapore.
 Diagnostics measure **right now** from WatchFor's probe fleet and return the
 raw answer - the target doesn't have to be a monitor, or the user's.
-27 checks (the same engine as the dashboard Toolbox and the free tools).
+29 checks (the same engine as the dashboard Toolbox and the free tools).
 
 ## Pick the call
 
@@ -76,6 +76,8 @@ REST: `GET /api/v1/diagnostics`, `POST /api/v1/diagnostics/{slug}`,
 | Which CDN edge serves each region, is it caching? | `cdn-check` |
 | Is this MCP server alive and compliant? | `mcp-check` |
 | Is the game server up, what port? | `game-server-check` |
+| Does this gRPC server answer its health check, with which TLS? | `grpc-health-check` |
+| Can Google / Bing index this page, why not (robots.txt, noindex, canonical)? | `indexability-check` |
 
 Something that should be watched continuously belongs in a monitor
 (`watchfor-monitoring`), not in repeated diagnostics.

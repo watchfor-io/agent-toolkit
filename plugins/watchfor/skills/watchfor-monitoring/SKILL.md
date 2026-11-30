@@ -14,7 +14,7 @@ journeys have their own skills (`watchfor-game-servers`,
 ## Create a monitor
 
 1. Pick the type: [references/choose-a-type.md](references/choose-a-type.md)
-   maps goals to the 32 monitor types.
+   maps goals to the 35 monitor types.
 2. `get_monitor_types` with that `type` - target format, config fields,
    default alert rules and the exact metric strings. Read it every time;
    it is the contract.
@@ -38,12 +38,13 @@ Type-specific settings and gotchas live in the reference for the type:
 | `http`, `api` (keyword, JSON assertions, auth) | [http-and-api.md](references/http-and-api.md) |
 | `ssl`, `rdap` (certificate and domain expiry) | [ssl-and-domains.md](references/ssl-and-domains.md) |
 | `dns` | [dns.md](references/dns.md) |
-| `tcp`, `udp`, `icmp`, `mtr`, `ntp` | [network.md](references/network.md) |
+| `tcp`, `ports`, `grpc`, `udp`, `icmp`, `mtr`, `ntp` | [network.md](references/network.md) |
 | `heartbeat` (cron jobs, workers) | [heartbeat-cron.md](references/heartbeat-cron.md) |
 | `mcp` (MCP servers, tool drift) | [mcp-servers.md](references/mcp-servers.md) |
 | `smtp`, `imap`, `pop3`, `email_roundtrip`, `email_policy` | [email.md](references/email.md) |
 | `blacklist` (RBL) | [blacklist.md](references/blacklist.md) |
 | `integrity` (defacement, injected scripts) | [page-integrity.md](references/page-integrity.md) |
+| `seo` (indexability of key pages, changes since a baseline) | [seo.md](references/seo.md) |
 | `cdn`, `sitemap`, `favicon`, `brotli`, `cms`, `websocket`, `ftp`, `sftp`, `breach`, `safe_browsing`, `browser` | [other-types.md](references/other-types.md) |
 
 Credentials (passwords, tokens, auth headers) are write-only and can come
