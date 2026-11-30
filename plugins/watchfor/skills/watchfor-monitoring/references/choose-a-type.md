@@ -1,6 +1,6 @@
 # Choose a monitor type
 
-32 types. Pick by what the user wants to know, then read the type with
+35 types. Pick by what the user wants to know, then read the type with
 `get_monitor_types` (`{"type": "<type>"}`). Which types a plan includes,
 and how many of each, is in `get_plan` (`limits.max_monitors_by_type`;
 `0` = not in the plan).
@@ -13,6 +13,8 @@ and how many of each, is in `get_plan` (`limits.max_monitors_by_type`;
 | When does the domain registration expire | `rdap` | domain |
 | Does DNS return the right records | `dns` | domain or IP |
 | Is a TCP port open (database, SSH, custom service) | `tcp` | `host:port` |
+| Are a host's ports as they should be: these open, those closed | `ports` | domain or IP, no port (ports in `config.open` / `config.closed`) |
+| Is a gRPC service serving; does a unary method answer correctly | `grpc` | `host:port`, no scheme (`config.mode` `health` or `call`) |
 | Does a UDP service answer; packet loss and jitter | `udp` | `host:port` |
 | Is the host reachable, loss and round trip | `icmp` | domain or IP |
 | Where on the path does latency or loss appear | `mtr` | domain or IP |
@@ -30,6 +32,7 @@ and how many of each, is in `get_plan` (`limits.max_monitors_by_type`;
 | Is a game server online, players, ping, packet loss | `game` | query `host:port` - see `watchfor-game-servers` |
 | Which CDN serves it, is the edge caching | `cdn` | `https://…` URL |
 | Does the sitemap have broken URLs | `sitemap` | sitemap URL |
+| Are key pages still indexable (noindex, robots.txt, canonical), what changed | `seo` | site URL (+ `config.pages`) |
 | Is the favicon served | `favicon` | `https://…` URL |
 | Is Brotli compression on | `brotli` | `https://…` URL |
 | Which CMS runs the site, did it change | `cms` | `https://…` URL |

@@ -1,4 +1,4 @@
-# The 27 live checks
+# The 29 live checks
 
 Always confirm options with `list_diagnostics` - it carries the exact JSON
 Schema per check and the remaining allowance. Graded checks return an
@@ -25,6 +25,7 @@ A+…F `grade`.
 | `api-tester` | What does this API endpoint answer to a full request (method, headers, body) — status, headers and the complete response body? | http(s) endpoint URL (e.g. https://api.example.com/health) | `method`, `headers`, `body` |  |
 | `cdn-check` | Which CDN serves this URL, which edge answers in each region, is it actually being cached, and where is delivery going wrong? | URL to analyse (e.g. example.com or https://example.com/static/app.js) | - | yes |
 | `sitemap-check` | Does this domain publish a valid sitemap, is it reachable from robots.txt, and do its URLs resolve? | Domain name (e.g. example.com) | - |  |
+| `indexability-check` | Can Googlebot and Bingbot index this page, and if not, why — the robots.txt rule that matched (line and user-agent group) and robots.txt's HTTP status, noindex in the robots meta tag or the X-Robots-Tag header (bot-specific ones too), the status code and redirect chain, where the canonical points (HTML and Link header), title, meta description, H1, hreflang, structured-data types and whether the sitemap lists the page? | http(s) page URL or bare domain (bare domains become https://) | - |  |
 | `brotli-check` | Does this domain serve Brotli and gzip compression — which Content-Encoding comes back when a client offers only br, and when it offers only gzip? | Domain name (e.g. example.com) | - |  |
 | `redirect-chain` | Where does this URL end up — every redirect hop with its status code and Location, the final URL, and whether the chain is longer, slower or less secure than it should be? | http(s) URL (e.g. http://example.com) | `maxHops` (1–10) |  |
 | `websocket-test` | Can a WebSocket be opened to this URL — handshake time, the server's IP, a ping/pong round-trip, and does it answer a message with the expected reply? | ws:// or wss:// URL (http(s):// is upgraded to the socket scheme) | `sendMessage`, `expectPattern` |  |
@@ -32,14 +33,28 @@ A+…F `grade`.
 | `mail-server-check` | How secure are this domain's mail servers — an A+…F grade per service (inbound MX, SMTP submission, IMAP, POP3) for TLS, certificates, STARTTLS, plain-text login, open relay, MTA-STS, TLS-RPT and DANE, checked from three regions? | Domain (example.com), mail host, or host:port with a mail port (25, 465, 587, 143, 993, 110, 995) | `services` (`smtp`, `imap`, `pop3`) | yes |
 | `ntp-test` | Does this NTP server answer, and what stratum, clock offset, round-trip delay and leap indicator does it report per sample? | NTP server hostname or IP (e.g. pool.ntp.org) | `port`, `count` (1–5) |  |
 | `game-server-check` | Is this game server online, and what does it report — name, players and slots, map, version, password and VAC, the player list, and the latency (status query round trip) from three regions? Finds the query port when the given one is silent. | Game server address, host or host:port (the query port; e.g. play.example.com or 203.0.113.7:27015) | - |  |
+| `grpc-health-check` | Does this gRPC server answer a health check (grpc.health.v1) for the server or one service — the health status, the status code and whether a gRPC server or a proxy's plain HTTP answer produced it, TLS version, negotiated ALPN and certificate expiry, the services listed through reflection, and connect / TLS / RPC timing, from three regions? | host:port without a scheme (e.g. grpc.example.com:443; IPv6 as [2001:db8::1]:443) | `tls` (default true), `service` (default "" = the server) |  |
 | `email-health` | Is this domain protected against email spoofing — are SPF, DKIM and DMARC present and correctly configured? | Domain name (e.g. example.com) | `variant`, `dkimSelector` | yes |
 
 Fan-out checks run from every location: `dns-propagation`, `cdn-check`;
-`dns-health` with `propagation: true` too. `mail-server-check` and
-`game-server-check` check from three regions. `smart-audit` bundles RDAP,
+`dns-health` with `propagation: true` too. `mail-server-check`,
+`game-server-check` and `grpc-health-check` check from three regions. `smart-audit` bundles RDAP,
 HTTP, TLS, DNS records and email policy into one scored report.
 
 Notes:
+
+- `grpc-health-check`: `success` is true only for SERVING in a status the
+  gRPC server sent itself. UNIMPLEMENTED means the server does not register
+  the gRPC health service; a location whose `response.status.source` is
+  `http` was answered by a proxy (quote its `response.http.status`), not by
+  a gRPC server. Quote `response.explanation` as given.
+
+- `indexability-check`: `success` means the page could be judged; read
+  `result.page.verdicts.<bot>.indexable` and `reasons` for the answer - a
+  noindex may be intended. `blocked_by_robots` means the crawler cannot see
+  a noindex on the page; `noindex_hidden_by_robots` means it carries one
+  that robots.txt hides. It reads the live page, not Google's index, and
+  fetches with WatchFor's own user agent from WatchFor's addresses.
 
 - `mail-server-check`: no login, no message sent; the open-relay test stops
   after `RCPT TO`. Inbound MX is graded from a location that can reach
