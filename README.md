@@ -73,6 +73,10 @@ Antigravity reads [`plugins/watchfor/.antigravity-plugin/plugin.json`](./plugins
 | --- | --- |
 | claude.ai, Claude Desktop, mobile | [Available in the Claude directory](https://claude.ai/directory/connectors/watchfor): open Connectors, search for **WatchFor** and select **Connect to Claude**. Or Settings → Connectors → Add custom connector → `https://watchfor.io/api/mcp` |
 | VS Code | `.vscode/mcp.json`: `{ "servers": { "watchfor": { "type": "http", "url": "https://watchfor.io/api/mcp" } } }` |
+| Cline | `cline mcp install watchfor --transport http https://watchfor.io/api/mcp` (remote server with OAuth sign-in) |
+| goose | Open `goose://extension?url=https%3A%2F%2Fwatchfor.io%2Fapi%2Fmcp&id=watchfor&name=WatchFor` (adds it as a Streamable HTTP extension; goose runs the OAuth sign-in) |
+| Zed | `settings.json`: `{ "context_servers": { "watchfor": { "url": "https://watchfor.io/api/mcp" } } }`; with no `Authorization` header Zed runs the OAuth sign-in |
+| Devin Desktop and CLI (formerly Windsurf) | `devin mcp add watchfor https://watchfor.io/api/mcp`, then `devin mcp login watchfor` |
 | Any client with remote OAuth | Server URL `https://watchfor.io/api/mcp` (Streamable HTTP); it discovers the authorization server from the first `401` |
 | Clients without OAuth | Add the header `Authorization: Bearer wf_live_…` |
 
