@@ -1,0 +1,7 @@
+{
+	"mcpServers": {
+		"watchfor": {
+			"serverUrl": "https://watchfor.io/api/mcp"
+		}
+	}
+}

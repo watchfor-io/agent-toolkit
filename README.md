@@ -8,7 +8,7 @@ Agent-facing tooling for **[WatchFor](https://watchfor.io)** — uptime & infras
 
 WatchFor monitors websites, APIs, SSL certificates, DNS, email, cron jobs, MCP servers, game servers, scripted browser journeys (Playwright) and Linux servers from 20 locations across 7 world regions, with **multi-location confirmed alerting**: a failure is only declared *Down* once several locations agree, so alerts reflect real outages rather than one bad network path.
 
-This repository is a plugin for **Claude Code**, **Cursor**, **Codex** and **Hermes Agent**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly, and in claude.ai the WatchFor connector is [available in the Claude directory](https://claude.ai/directory/connectors/watchfor). The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor and Codex load the same skills from there.
+This repository is a plugin for **Claude Code**, **Cursor**, **Codex**, **Hermes Agent** and **Google Antigravity**: it connects the hosted WatchFor MCP server (OAuth, no API key to copy) and adds eleven agent skills that teach the agent how to use it well. Any other MCP client can use the server directly, and in claude.ai the WatchFor connector is [available in the Claude directory](https://claude.ai/directory/connectors/watchfor). The Claude Code plugin and the skills live in [`plugins/watchfor/`](./plugins/watchfor); Cursor, Codex and Antigravity load the same skills from there.
 
 ## Install
 
@@ -57,6 +57,15 @@ hermes plugins install watchfor
 ```
 
 WatchFor is in the reviewed [Hermes Agent plugin catalog](https://hermes-agent.nousresearch.com/marketplace/watchfor), so it installs by name (`hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable` installs the current version from this repository instead). [Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so Hermes asks before every WatchFor call, reads included. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
+
+### Google Antigravity
+
+```bash
+git clone https://github.com/watchfor-io/agent-toolkit
+agy plugin install ./agent-toolkit/plugins/watchfor
+```
+
+Antigravity reads [`plugins/watchfor/.antigravity-plugin/plugin.json`](./plugins/watchfor/.antigravity-plugin/plugin.json) and [`mcp_config.json`](./plugins/watchfor/mcp_config.json): the eleven skills plus the MCP server, with OAuth sign-in in the browser when it connects. MCP server only, in `~/.gemini/config/mcp_config.json`: `{ "mcpServers": { "watchfor": { "serverUrl": "https://watchfor.io/api/mcp" } } }`.
 
 ### Other MCP clients
 
@@ -119,11 +128,12 @@ Each skill is a short `SKILL.md` with the workflow; details load from its `refer
 | [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Claude Code marketplace (`watchfor@watchfor`), pointing at `plugins/watchfor` |
 | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`rules/watchfor.mdc`](./rules/watchfor.mdc) | Cursor plugin manifest and rule (conventions for WatchFor tool calls) |
 | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) · [`.mcp.json`](./.mcp.json) · [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) | Codex plugin manifest with the OpenAI listing metadata, its MCP server and the Codex repo marketplace |
-| [`plugins/watchfor/plugin.json`](./plugins/watchfor/plugin.json) · [`plugins/watchfor/mcp.json`](./plugins/watchfor/mcp.json) | Portable [Agent Plugins](https://agent-plugins.org) manifest and MCP config for `plugins/watchfor/` (used by Hermes Agent) |
+| [`plugins/watchfor/plugin.json`](./plugins/watchfor/plugin.json) · [`plugins/watchfor/mcp.json`](./plugins/watchfor/mcp.json) | Portable [Agent Plugins](https://agent-plugins.org) manifest and MCP config for `plugins/watchfor/` (used by Hermes Agent); `extensions.com.openai` holds the ChatGPT and Codex plugin directory listing |
+| [`plugins/watchfor/.antigravity-plugin/plugin.json`](./plugins/watchfor/.antigravity-plugin/plugin.json) · [`plugins/watchfor/mcp_config.json`](./plugins/watchfor/mcp_config.json) | Google Antigravity plugin manifest and MCP config for `plugins/watchfor/` |
 | [`mcp.json`](./mcp.json) | MCP server card for any host (same as [`/.well-known/mcp.json`](https://watchfor.io/.well-known/mcp.json)) |
 | [`server.json`](./server.json) | [MCP Registry](https://registry.modelcontextprotocol.io) entry `io.watchfor/watchfor` |
 | [`AGENTS.md`](./AGENTS.md) · [`llms.txt`](./llms.txt) | Instructions and an index for agents reading this repo |
-| [`assets/`](./assets) | Logo for the Cursor and Codex listings |
+| [`assets/`](./assets) · [`plugins/watchfor/assets/`](./plugins/watchfor/assets) | Logo for the Cursor and Codex listings; padded icon for Antigravity |
 
 ## Agent surfaces
 
