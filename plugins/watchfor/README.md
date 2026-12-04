@@ -38,16 +38,27 @@ claude mcp add --transport http watchfor https://watchfor.io/api/mcp --header "A
 
 This folder is also a portable [Agent Plugins](https://agent-plugins.org)
 package (`plugin.json`, `mcp.json`, `skills/`) for
-[Hermes Agent](https://hermes-agent.nousresearch.com) 0.22.0 or later:
+[Hermes Agent](https://hermes-agent.nousresearch.com) 0.22.0 or later. It is
+in the reviewed Hermes plugin catalog
+([listing](https://hermes-agent.nousresearch.com/marketplace/watchfor)), so it
+installs by name:
+
+```bash
+hermes plugins install watchfor
+```
+
+The catalog installs the commit its maintainers reviewed. For the current
+version from this repository instead:
 
 ```bash
 hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable
 ```
 
 Hermes loads the eleven skills (as `watchfor:watchfor-setup` and so on) and
-the `watchfor` MCP server, marked `trust: untrusted`: every tool that is not
-annotated read-only asks you before it runs. Agent Plugins has no auth field,
-so turn on sign-in once in `~/.hermes/config.yaml`:
+the `watchfor` MCP server, marked `trust: untrusted`: Hermes asks you before
+every WatchFor tool call, reads included, because it ignores read-only
+annotations from an untrusted server. Agent Plugins has no auth field, so turn
+on sign-in once in `~/.hermes/config.yaml`:
 
 ```yaml
 mcp_servers:

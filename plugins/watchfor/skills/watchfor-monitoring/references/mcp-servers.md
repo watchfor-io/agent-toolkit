@@ -20,9 +20,18 @@ never calls a tool.
 
 Default rules: Availability, Tool Inventory Changed
 (`metrics['mcp.inventory_changed'] == 1`, warning), No Tools Exposed
-(`metrics['mcp.tools_count'] == 0`, critical). Also
+(`metrics['mcp.tools_count'] == 0`, critical), Rate Limited
+(`metrics['mcp.rate_limited'] == 1`, warning). Also
 `metrics['mcp.handshake_time_ms']` (network-distance),
 `metrics['mcp.version_match']`, `metrics['mcp.ssl_days_until_expiry']`.
+
+## Rate limits (HTTP 429)
+
+A server that answers the check with HTTP 429 is up, not down: the check
+counts as reachable (no Availability incident, no downtime), the Rate
+Limited warning opens after 3 such checks in a row (monitor Degraded), and
+no tool count or drift is reported from it. Suggest a longer check
+interval, a bearer token / API key, or allowlisting WatchFor's probes.
 
 ## Drift
 

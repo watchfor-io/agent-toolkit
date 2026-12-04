@@ -53,10 +53,10 @@ codex mcp login watchfor --scopes read,write,offline_access
 ### Hermes Agent
 
 ```bash
-hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable
+hermes plugins install watchfor
 ```
 
-[Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so write calls ask first. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
+WatchFor is in the reviewed [Hermes Agent plugin catalog](https://hermes-agent.nousresearch.com/marketplace/watchfor), so it installs by name (`hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable` installs the current version from this repository instead). [Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so Hermes asks before every WatchFor call, reads included. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
 
 ### Other MCP clients
 
