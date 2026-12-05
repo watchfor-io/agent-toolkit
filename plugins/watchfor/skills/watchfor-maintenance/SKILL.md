@@ -19,20 +19,28 @@ uptime and SLA. Pausing stops checking altogether.
   `mark_maintenance`, `exclude_from_sla` (all default true).
 - `list_maintenance_windows` with `state=active` ("is anything muted right
   now?") or `state=upcoming`; rows carry `state` and `next_run_at`.
+- `complete_maintenance_window` (write scope) - ends a RUNNING window now,
+  once the work is done: alerts resume at once and the uptime exclusion
+  stops now instead of at the planned end; the window stays on record.
+  A recurring window ends only the current run. A window that is not
+  running (planned for later, switched off, already over) is refused and
+  nothing changes. REST: `POST /api/v1/maintenance-windows/{id}/complete`.
 - `delete_maintenance_window` - cancels it: future occurrences are removed
   and active silences lifted. Use it for a window created with the wrong
-  time.
+  time, not to end one that ran (that loses the record).
 - Editing an existing window (time, duration, monitors, `enabled: false`)
   is REST-only: `PATCH /api/v1/maintenance-windows/{id}`. Time zone,
   recurrence and the maintenance badge can't be changed after creation -
-  delete and recreate. Start now, extend, complete and publishing the
-  window to status pages are dashboard-only.
+  delete and recreate. Start now, extend and publishing the window to
+  status pages are dashboard-only.
 - Plans cap upcoming + active windows (`get_plan`); ended windows don't
   count. A monitor still down when the window ends notifies within about a
   minute.
 
 Deploy pipelines: create the window right before the deploy with an
-`Idempotency-Key` (REST) so a retried CI job doesn't open two.
+`Idempotency-Key` (REST) so a retried CI job doesn't open two, and end it
+with `complete_maintenance_window` when the deploy finishes - otherwise
+alerts stay muted until the planned end.
 
 ```json
 { "name": "Deploy v2.14", "starts_at": "2026-12-01T22:00:00Z", "duration_minutes": 30, "monitor_tags": ["prod"] }
