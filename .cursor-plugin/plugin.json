@@ -37,9 +37,5 @@
 	"category": "monitoring",
 	"skills": "./plugins/watchfor/skills/",
 	"rules": "./rules/",
-	"mcpServers": {
-		"watchfor": {
-			"url": "https://watchfor.io/api/mcp"
-		}
-	}
+	"mcpServers": "./.mcp.json"
 }

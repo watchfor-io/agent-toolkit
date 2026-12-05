@@ -1,13 +1,13 @@
 # WatchFor
 
-Uptime & infrastructure monitoring for Claude. [WatchFor](https://watchfor.io)
+Uptime & infrastructure monitoring for AI agents. [WatchFor](https://watchfor.io)
 watches websites, APIs, SSL certificates, DNS, mail servers, cron jobs, MCP
 servers, game servers and Playwright browser journeys from 20 locations, and
 only calls something down once several locations agree.
 
 This plugin connects the hosted WatchFor MCP server and adds eleven skills
-that teach Claude how to use it well. With it, Claude can tell you what is
-down and why, create and tune monitors and alert rules, run live diagnostics
+that teach the agent how to use it well. With it, the agent can tell you what
+is down and why, create and tune monitors and alert rules, run live diagnostics
 (DNS, TLS, HTTP, ping, traceroute, ports, mail, CDN) against any public
 target, schedule maintenance, post status-page updates and build uptime and
 SLA reports.
@@ -22,8 +22,7 @@ In Claude Code (2.1.275 or later):
 
 Then run `/mcp`, pick **watchfor** and sign in. The browser opens WatchFor's
 consent screen, where you choose read or read-and-write access. You need a
-WatchFor account; the free plan needs no credit card. Features and limits
-follow your plan.
+WatchFor account; features and limits follow your organization's plan.
 
 Sessions that can't open a browser (`claude -p`, CI) can sign in once with
 `claude mcp login plugin:watchfor:watchfor`, or add the server with an API
@@ -73,6 +72,32 @@ screen. Without a browser, use an API key instead: replace `auth: oauth`
 with `headers: { Authorization: "Bearer ${WATCHFOR_API_KEY}" }` and put
 `WATCHFOR_API_KEY=wf_live_...` in `~/.hermes/.env`.
 
+## Google Antigravity
+
+This folder is also an Antigravity plugin: the manifest is
+[`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) and the
+server is in [`mcp_config.json`](mcp_config.json). Install it from a clone:
+
+```bash
+git clone https://github.com/watchfor-io/agent-toolkit
+agy plugin install ./agent-toolkit/plugins/watchfor
+```
+
+Antigravity loads the eleven skills and the `watchfor_watchfor` MCP server.
+When the server connects, the browser opens WatchFor's consent screen (OAuth
+with PKCE; Antigravity registers its own client). MCP server only, in
+`~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "watchfor": {
+      "serverUrl": "https://watchfor.io/api/mcp"
+    }
+  }
+}
+```
+
 ## Skills
 
 | Skill | Use it when |
@@ -105,7 +130,7 @@ Each skill is a short `SKILL.md` with the workflow; details load from its
   Live diagnostics make WatchFor's probe fleet send real traffic to the
   target you name; MCP clients ask before running them.
 - Deleting monitors, contacts or history is irreversible; the skills tell
-  Claude to show what would go and wait for your confirmation.
+  the agent to show what would go and wait for your confirmation.
 
 Privacy: <https://watchfor.io/legal/privacy> · Terms:
 <https://watchfor.io/legal/terms> · Security:
@@ -115,7 +140,7 @@ Privacy: <https://watchfor.io/legal/privacy> · Terms:
 
 - MCP server docs: <https://watchfor.io/docs/api/mcp>
 - API docs: <https://watchfor.io/docs/api>
-- Source, and the same plugin for Cursor and Codex:
+- Source, and the same plugin for Cursor, Codex and ChatGPT:
   <https://github.com/watchfor-io/agent-toolkit>
 
 ## License

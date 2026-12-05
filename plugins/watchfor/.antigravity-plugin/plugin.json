@@ -1,0 +1,34 @@
+{
+	"$schema": "https://antigravity.google/schemas/v1/plugin.json",
+	"name": "watchfor",
+	"displayName": "WatchFor",
+	"version": "1.2.0",
+	"description": "Uptime and infrastructure monitoring: create monitors and alert rules, triage incidents and run live DNS, TLS and HTTP diagnostics from 20 locations.",
+	"logo": "assets/icon.png",
+	"suggestedPrompts": [
+		"Which of my WatchFor monitors are down right now, and why?",
+		"Create a WatchFor HTTPS monitor for https://example.com with a keyword check",
+		"Check example.com's DNS propagation and TLS grade from several regions"
+	],
+	"author": {
+		"name": "WatchFor",
+		"url": "https://watchfor.io"
+	},
+	"homepage": "https://watchfor.io/docs/api/mcp",
+	"repository": "https://github.com/watchfor-io/agent-toolkit",
+	"license": "MIT",
+	"keywords": [
+		"uptime-monitoring",
+		"monitoring",
+		"incidents",
+		"alerting",
+		"ssl",
+		"dns",
+		"diagnostics",
+		"status-page",
+		"synthetic-monitoring",
+		"cron-monitoring",
+		"mcp",
+		"observability"
+	]
+}

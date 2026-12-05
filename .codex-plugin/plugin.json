@@ -37,7 +37,7 @@
 	"interface": {
 		"displayName": "WatchFor",
 		"shortDescription": "Uptime & infra monitoring",
-		"longDescription": "WatchFor watches websites, APIs, SSL certificates, DNS, mail servers, cron jobs, MCP servers, game servers and Playwright browser journeys from 20 locations, and only calls something down once several locations agree. With this plugin an agent can tell what is down and why, create and tune monitors and alert rules, run live diagnostics (DNS, TLS, HTTP, ping, traceroute, ports, mail, CDN) against any public target, schedule maintenance, read status pages and build uptime and SLA reports. Sign in with your WatchFor account (OAuth, read or write access); the plugin acts only on the organizations you can access, with your role's permissions. A few settings stay in the dashboard: notification channel setup, on-call schedules and host enrolment. Features and limits follow your WatchFor plan; the free plan needs no credit card.",
+		"longDescription": "WatchFor monitors websites, APIs, SSL certificates and domains, DNS, mail servers, cron jobs (heartbeats), MCP servers, game servers and Playwright browser journeys from 20 locations in 7 regions. A monitor is marked Down only after several locations confirm the failure; a single failed check shows as Degraded.\n\nThis plugin connects ChatGPT and Codex to your WatchFor organization through the hosted WatchFor MCP server and eleven skills. You can:\n- ask what is down or degraded and why, with the failing checks per location and the alert rule that fired;\n- create, change, pause and delete monitors and alert rules across 35 monitor types;\n- acknowledge and resolve incidents, mark false positives and write post-mortems;\n- run live diagnostics against any public host from WatchFor's probe locations: DNS lookup and propagation, TLS grade, HTTP headers and redirects, ping, traceroute, open ports, blocklists, SPF/DKIM/DMARC and more;\n- schedule maintenance windows, manage status pages and incident announcements, and build uptime, SLA, MTTR and MTBF reports.\n\nIt is meant for developers, SRE and operations teams who run their monitoring in WatchFor.\n\nYou sign in with your WatchFor account over OAuth and grant read or write access. The plugin acts only on the organizations your account can access, with your role's permissions. Stored credentials are write-only and never returned. Tools that delete data are marked as destructive.\n\nLimitations: notification channel setup, on-call schedules, muting alerts and host enrolment are changed in the WatchFor dashboard. How many monitors, diagnostics and locations you can use depends on your organization's plan.",
 		"developerName": "WatchFor",
 		"category": "Developer Tools",
 		"capabilities": [
@@ -117,7 +117,7 @@
 				"commerce_description": "This plugin does not sell products or process payments."
 			},
 			"publication": {
-				"release_notes": "First release for ChatGPT and Codex: the hosted WatchFor MCP server with OAuth and eleven skills - setup, monitors and alert rules, incident response, live diagnostics, maintenance and releases, status pages, reliability reports, bulk operations, alert routing, game servers and Playwright browser checks."
+				"release_notes": "First release in the ChatGPT and Codex plugin directory: the hosted WatchFor MCP server with OAuth and eleven skills - setup, monitors and alert rules, incident response, live diagnostics, maintenance and releases, status pages, reliability reports, bulk operations, alert routing, game servers and Playwright browser checks."
 			}
 		}
 	}
