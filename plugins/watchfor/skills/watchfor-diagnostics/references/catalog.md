@@ -1,4 +1,4 @@
-# The 29 live checks
+# The 30 live checks
 
 Always confirm options with `list_diagnostics` - it carries the exact JSON
 Schema per check and the remaining allowance. Graded checks return an
@@ -34,6 +34,7 @@ A+…F `grade`.
 | `ntp-test` | Does this NTP server answer, and what stratum, clock offset, round-trip delay and leap indicator does it report per sample? | NTP server hostname or IP (e.g. pool.ntp.org) | `port`, `count` (1–5) |  |
 | `game-server-check` | Is this game server online, and what does it report — name, players and slots, map, version, password and VAC, the player list, and the latency (status query round trip) from three regions? Finds the query port when the given one is silent. | Game server address, host or host:port (the query port; e.g. play.example.com or 203.0.113.7:27015) | - |  |
 | `grpc-health-check` | Does this gRPC server answer a health check (grpc.health.v1) for the server or one service — the health status, the status code and whether a gRPC server or a proxy's plain HTTP answer produced it, TLS version, negotiated ALPN and certificate expiry, the services listed through reflection, and connect / TLS / RPC timing, from three regions? | host:port without a scheme (e.g. grpc.example.com:443; IPv6 as [2001:db8::1]:443) | `tls` (default true), `service` (default "" = the server) |  |
+| `post-quantum-check` | Is this host quantum safe: do its website, mail servers and SSH use a hybrid post-quantum key exchange (X25519MLKEM768)? | Domain, IP or https:// URL | `scope` (`website`, `ssh`, `email`, `all`) or `services`, `httpsPort`, `sshPort`, `mailHosts` |  |
 | `email-health` | Is this domain protected against email spoofing — are SPF, DKIM and DMARC present and correctly configured? | Domain name (e.g. example.com) | `variant`, `dkimSelector` | yes |
 
 Fan-out checks run from every location: `dns-propagation`, `cdn-check`;
@@ -43,6 +44,17 @@ HTTP, TLS, DNS records and email policy into one scored report.
 
 Notes:
 
+- `post-quantum-check`: `success` is true when any service answered; the
+  answer is `result.verdict` (ready / partial / not_yet / unknown) and each
+  `result.results[].verdict`. A TLS server that accepts X25519MLKEM768 alone
+  but picks X25519 for a browser offer (`tls.prefers_classical`) is not ready.
+  Certificates and DNSSEC are classical everywhere and never change the
+  verdict — do not report them as failures. Mail is split in
+  `result.mailCoverage` (`inbound` = MX, `apps` = IMAP/POP3/submission):
+  when `apps` is `not_found`, say mail apps were not checked (also in
+  `result.notChecked`) rather than calling all of the domain's mail ready, and
+  offer to re-run with `mailHosts: ["<server from the user's mail app>"]`.
+  `scope: "email"` makes that gap an `incomplete` verdict.
 - `grpc-health-check`: `success` is true only for SERVING in a status the
   gRPC server sent itself. UNIMPLEMENTED means the server does not register
   the gRPC health service; a location whose `response.status.source` is

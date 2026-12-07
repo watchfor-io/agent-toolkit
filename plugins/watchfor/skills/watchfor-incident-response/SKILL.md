@@ -50,7 +50,9 @@ most likely cause (say how sure), one concrete next step.
 ## Act (write scope)
 
 - `acknowledge_incident` - someone is on it; stops escalation and repeat
-  notifications. Acknowledging a resolved incident is 409.
+  notifications. Acknowledging a resolved incident is 409. An answer
+  with `command.status: "queued"` means it is stored and takes effect in
+  order within seconds - say so; `get_incident` shows when it applied.
 - `resolve_incident` - only when the cause is fixed. If the failure
   persists, the alerting engine opens a new incident.
 - `accept_expected_change` - MCP monitors' Tool Inventory Changed

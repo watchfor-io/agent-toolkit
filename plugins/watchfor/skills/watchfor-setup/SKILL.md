@@ -77,9 +77,11 @@ change monitors), `watchfor-incident-response` (something is down),
 - Errors are JSON `{"error": {"code", "message"}}`; the message names the
   allowed values. Fix the field it names and retry - don't guess enums.
 - An unknown field is a 400 naming it, never silently dropped. A few
-  settings are dashboard-only (notification channel setup, on-call
-  schedules, muting alerts, renaming a host); a field for one is a 400 that
-  says so - tell the user where to change it.
+  settings are dashboard-only (muting alerts, inviting members, renaming
+  a host); a field for one is a 400 that says so - tell the user where to
+  change it. Notification channels, on-call schedules and escalation
+  policies are created and changed over the REST API or in the
+  dashboard, not with an MCP tool.
 - A per-plan request budget per credential (`get_plan` →
   `api_requests_per_minute`), shared by REST, MCP and A2A. On 429 wait
   `Retry-After` seconds. Send `Idempotency-Key` on REST POSTs you may
