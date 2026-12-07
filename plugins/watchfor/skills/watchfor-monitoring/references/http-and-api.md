@@ -6,8 +6,9 @@ Confirm field names with `get_monitor_types` (`{"type": "http"}` /
 ## `http` - pages and endpoints
 
 Target: a full `https://…` URL. Default rules: Availability Check
-(`success == false`, critical) and Unexpected Status Code
-(`status_code not_in_groups ["2xx","3xx"]`, critical).
+(`success == false`, critical), Unexpected Status Code
+(`status_code not_in_groups ["2xx","3xx"]`, critical) and Certificate chain
+incomplete (`metrics['tls.chain_incomplete'] == 1`, warning).
 
 Useful `config`:
 
@@ -27,6 +28,11 @@ Useful `config`:
   the rule off.
 - `expiryReminderDays` (e.g. `[14, 3]`): re-send an open certificate-expiry
   notification at those days left.
+- `tlsBrowserMode` (default **true** on `http`, **false** on `api`, `mcp`,
+  `websocket`, `grpc`): when the server leaves out its intermediate
+  certificate, fetch it like a browser and pass the check; the gap is
+  reported as `tls.chain_incomplete = 1` (a warning). `false` fails the check
+  instead, as an API client would. Nothing else about trust is relaxed.
 
 Metrics for extra rules: `response_time` (ms, network-distance - can be
 judged per region, see [alert-rules.md](alert-rules.md)), `status_code`,

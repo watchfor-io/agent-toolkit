@@ -106,7 +106,7 @@ Agents that load skills without a plugin can install them from this repository w
 | [`watchfor-setup`](./plugins/watchfor/skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
 | [`watchfor-monitoring`](./plugins/watchfor/skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules (per-type references for all 35 monitor types), hosts |
 | [`watchfor-incident-response`](./plugins/watchfor/skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
-| [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 29 checks, graded A+ to F where it applies |
+| [`watchfor-diagnostics`](./plugins/watchfor/skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations — 30 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](./plugins/watchfor/skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
 | [`watchfor-status-pages`](./plugins/watchfor/skills/watchfor-status-pages/SKILL.md) | What customers see; creating and editing pages, components and third-party mirrors; posting, updating and editing incident announcements |
 | [`watchfor-reliability-reports`](./plugins/watchfor/skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |
@@ -145,7 +145,7 @@ Monitors, alert rules, incidents, status pages, maintenance windows, reports and
 
 All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan rate limits:
 
-- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (102 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
+- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (118 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
 - **MCP server** (78 tools, Streamable HTTP) — `https://watchfor.io/api/mcp` · [manifest](https://watchfor.io/.well-known/mcp.json)
 - **Documentation MCP server** (read-only, no auth) — `https://watchfor.io/api/docs-mcp`
 - **A2A agent** (19 skills, JSON-RPC) — `https://watchfor.io/api/a2a` · [Agent Card](https://watchfor.io/.well-known/agent-card.json)
@@ -155,8 +155,8 @@ All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan 
 
 ### Live diagnostics
 
-Agents can also *investigate*, not just read: 29 on-demand checks run from the probe
-fleet — DNS, DNS propagation, DNS health, TLS grade, mail server grade (SMTP, IMAP, POP3), PHP
+Agents can also *investigate*, not just read: 30 on-demand checks run from the probe
+fleet — DNS, DNS propagation, DNS health, TLS grade, post-quantum readiness (website, mail, SSH), mail server grade (SMTP, IMAP, POP3), PHP
 version (php2shell, end of life, CVEs), software exposure (versions a site reveals, outdated
 components, known CVEs), game server status (players, map and ping from three regions), HTTP headers, ping, traceroute, ports,
 blocklists, e-mail policy, Core Web Vitals, global CDN analysis and more — plus

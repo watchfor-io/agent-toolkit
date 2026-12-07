@@ -51,12 +51,18 @@ someone acknowledges.
   name and nothing is saved.
 - Deleting a contact or group is irreversible - confirm first.
 
-## Dashboard-only
+## Not available as tools
 
-Creating, editing, deleting or test-sending notification channels;
-on-call schedules, escalation policies and overrides; muting a monitor's
-alerts; personal paging methods (each person under My notifications).
-Say exactly where: Alerting → Channels & contacts, Alerting → On-call.
+There is no tool for these; say where they are done.
+
+- **REST API or dashboard:** creating, editing, deleting or test-sending
+  notification channels (`/docs/api/notification-channels`); on-call
+  schedules, overrides and escalation policies, and linking a policy to
+  a contact group (`/docs/api/on-call`). In the dashboard: Alerting →
+  Channels & contacts, Alerting → On-call.
+- **Dashboard only:** muting a monitor's alerts; personal paging methods
+  (each person under My notifications).
+
 Sixteen channel types are available: email, Slack, Discord, Telegram,
 Microsoft Teams, Google Chat, Mattermost, Rocket.Chat, ntfy, Gotify,
 Pushover, Pushbullet, PagerDuty, Opsgenie, webhooks and Zapier.
