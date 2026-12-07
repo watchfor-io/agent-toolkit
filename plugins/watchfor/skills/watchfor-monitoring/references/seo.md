@@ -54,8 +54,11 @@ robots.txt). `get_integrity_baseline` (REST `GET
 /v1/monitors/{id}/baseline`) returns `object: "seo_baseline"` with each page
 and robots.txt and when/how it was accepted. `accept_integrity_baseline`
 (REST `POST /v1/monitors/{id}/baseline`, write scope) accepts the newest
-check for all pages or `pages: [...]`; there is no `fresh` for SEO
-monitors. Accept only when the user confirms the change was intended - an
+check for all pages or `pages: [...]`; `fresh: true` checks the pages first
+(after a deploy), `elements: ["title","description","h1"]` accepts only
+those kinds of change and returns the rest in `held` (still alerting), and
+`dry_run: true` shows what would happen without writing. Accept only when
+the user confirms the change was intended - an
 accepted `noindex` or robots.txt edit stops alerting. Accepts are logged in
 the Activity Log, and the change incidents resolve when nothing else
 differs.

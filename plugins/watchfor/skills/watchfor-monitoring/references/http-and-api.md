@@ -7,8 +7,10 @@ Confirm field names with `get_monitor_types` (`{"type": "http"}` /
 
 Target: a full `https://…` URL. Default rules: Availability Check
 (`success == false`, critical), Unexpected Status Code
-(`status_code not_in_groups ["2xx","3xx"]`, critical) and Certificate chain
-incomplete (`metrics['tls.chain_incomplete'] == 1`, warning).
+(`status_code not_in_groups ["2xx","3xx"]`, critical), Certificate chain
+incomplete (`metrics['tls.chain_incomplete'] == 1`, warning) and, with
+`botProtectionAsWarning` on (new monitors), Blocked by bot protection
+(`metrics['http.bot_blocked'] == 1`, warning).
 
 Useful `config`:
 
@@ -33,10 +35,21 @@ Useful `config`:
   certificate, fetch it like a browser and pass the check; the gap is
   reported as `tls.chain_incomplete = 1` (a warning). `false` fails the check
   instead, as an API client would. Nothing else about trust is relaxed.
+- `botProtectionAsWarning` (`http` only; **true** on new monitors unless
+  `acceptedStatusCodes` accepts 403, 405 or 429; absent = false on monitors
+  made before this setting existed): a check the site's bot protection answers with a
+  proven challenge or block page (status below 500) opens the warning
+  "Blocked by bot protection" (Degraded, no downtime) instead of a critical
+  status incident; the status and body-match rules skip that check. A 5xx,
+  a timeout or a 403 without the protection's marker stay outages. That
+  warning rule can't be switched off while the setting is on - set the
+  setting to `false` instead. Tell the user that allowlisting the probes is
+  what lets the monitor see the site itself.
 
 Metrics for extra rules: `response_time` (ms, network-distance - can be
 judged per region, see [alert-rules.md](alert-rules.md)), `status_code`,
-`ssl_expiry` (days), `http.body_regexp_match`.
+`ssl_expiry` (days), `http.body_regexp_match`, `metrics['http.bot_blocked']`
+and `metrics['http.bot_status_code']`.
 
 Example:
 
