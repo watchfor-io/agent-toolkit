@@ -212,6 +212,11 @@ or `watchfor --organization <id>` (env `WATCHFOR_ORGANIZATION`) on the CLI. List
 can use with `GET /api/v1/organizations` — `organizations.list()` in the SDKs, `watchfor organizations`
 on the CLI (SDKs 0.16.0+).
 
+## Terraform and OpenTofu
+
+The `watchfor-io/watchfor` provider (`version = "~> 0.1"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts and status pages in a repository.
+Docs: https://watchfor.io/docs/api/terraform · Registry: https://registry.terraform.io/providers/watchfor-io/watchfor/latest · Source: https://github.com/watchfor-io/terraform-provider-watchfor
+
 
 ## Quickstart (60 seconds)
 
