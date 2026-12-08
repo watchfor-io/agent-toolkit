@@ -1,11 +1,11 @@
 # WatchFor Agent Toolkit
 
-> Plugin and agent skills for WatchFor (https://watchfor.io), uptime & infrastructure monitoring operated by AI agents: the hosted MCP server https://watchfor.io/api/mcp (OAuth 2.1 or an API key) plus eleven SKILL.md workflows. Installable in Claude Code, Cursor and Codex; any MCP client can use the server directly.
+> Plugin and agent skills for WatchFor (https://watchfor.io), uptime & infrastructure monitoring operated by AI agents: the hosted MCP server https://watchfor.io/api/mcp (OAuth 2.1 or an API key) plus eleven SKILL.md workflows. Installable in Claude Code, Cursor, Codex, Hermes Agent and Google Antigravity; any MCP client can use the server directly.
 
 ## Start here
 
-- [AGENTS.md](https://github.com/watchfor-io/agent-toolkit/blob/main/AGENTS.md): when to use WatchFor, authentication, surfaces, first calls and conventions
-- [README.md](https://github.com/watchfor-io/agent-toolkit/blob/main/README.md): install per client (Claude Code, Cursor, Codex, other MCP clients, headless with an API key)
+- [AGENTS.md](https://github.com/watchfor-io/agent-toolkit/blob/main/AGENTS.md): when to use WatchFor, authentication, surfaces, integrations (Terraform/OpenTofu, GitHub Actions, n8n), first calls and conventions
+- [README.md](https://github.com/watchfor-io/agent-toolkit/blob/main/README.md): install per client (Claude Code, Cursor, Codex, Hermes Agent, Google Antigravity, other MCP clients, headless with an API key), SDKs, Terraform/OpenTofu, GitHub Actions and n8n
 
 ## Skills
 

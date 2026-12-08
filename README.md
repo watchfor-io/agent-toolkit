@@ -150,7 +150,7 @@ All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan 
 - **Documentation MCP server** (read-only, no auth) — `https://watchfor.io/api/docs-mcp`
 - **A2A agent** (19 skills, JSON-RPC) — `https://watchfor.io/api/a2a` · [Agent Card](https://watchfor.io/.well-known/agent-card.json)
 - **No-auth sandbox** — `https://watchfor.io/api/v1/sandbox` (sample data in exact production shapes)
-- **Prometheus metrics** (Pro plan and above) — `https://watchfor.io/api/v1/metrics` · for the user's own Prometheus/Grafana, not for agents to poll · [docs](https://watchfor.io/docs/api/prometheus) · [exporter](https://github.com/watchfor-io/prometheus-exporter)
+- **Prometheus metrics** (Pro plan and above) — `https://watchfor.io/api/v1/metrics` · for the user's own Prometheus/Grafana, not for agents to poll · [docs](https://watchfor.io/docs/api/prometheus) · [exporter](https://github.com/watchfor-io/prometheus-exporter) · [Grafana dashboard](https://grafana.com/grafana/dashboards/25849) (ID `25849`)
 - **WebMCP (in-page tools)** — nine tools registered on `document.modelContext` across watchfor.io, so an agent-capable browser can search the docs, open the free tools and start a website audit without an account or a key · [WebMCP audit](https://webmcp.ora.ai/watchfor.io)
 
 ### Live diagnostics
@@ -216,6 +216,16 @@ on the CLI (SDKs 0.16.0+).
 
 The `watchfor-io/watchfor` provider (`version = "~> 0.1"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts and status pages in a repository.
 Docs: https://watchfor.io/docs/api/terraform · Registry: https://registry.terraform.io/providers/watchfor-io/watchfor/latest · Source: https://github.com/watchfor-io/terraform-provider-watchfor
+
+## GitHub Actions
+
+`uses: watchfor-io/watchfor-action@v1` mutes alerts while a deploy runs (`command: maintenance`, a window closed when the job ends, even on failure), checks the release from the probe network and fails the job when something is down (`check`), gives each preview environment its own monitor (`monitor` / `monitor-delete`) and pings heartbeat monitors (`heartbeat`).
+Docs: https://watchfor.io/docs/api/github-actions · Marketplace: https://github.com/marketplace/actions/watchfor-monitoring · Source: https://github.com/watchfor-io/watchfor-action
+
+## n8n
+
+The community node `n8n-nodes-watchfor` puts WatchFor in n8n workflows: 19 resources and 84 actions, a trigger for incidents, monitor status changes and expiring certificates and domains, and AI Agent tool use. n8n Cloud allows verified community nodes only; there, use n8n's MCP Client with `https://watchfor.io/api/mcp`.
+Docs: https://watchfor.io/docs/api/n8n · npm: https://www.npmjs.com/package/n8n-nodes-watchfor · Source: https://github.com/watchfor-io/n8n-nodes-watchfor
 
 
 ## Quickstart (60 seconds)

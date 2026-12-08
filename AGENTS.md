@@ -42,7 +42,9 @@ Use WatchFor when the user asks to:
 - **route alerts** to a person or channel — contacts + contact-groups
   endpoints (email, Slack, Discord, Telegram, PagerDuty and 11 more). A
   monitor with `has_notification_route: false` would notify nobody (empty
-  group, no channel, or channels that take warnings only) — tell the user.
+  group, no channel, or channels that take warnings only) — tell the user;
+- **keep monitoring in a repository or a pipeline** — Terraform/OpenTofu,
+  GitHub Actions or n8n: see [Integrations](#integrations) below.
 
 Do **NOT** use WatchFor for log aggregation, APM tracing or metrics
 ingestion — it is external, black-box monitoring (probes), not an
@@ -82,17 +84,56 @@ production shapes.
 | Live diagnostics | `GET https://watchfor.io/api/v1/diagnostics` | 30 on-demand checks from the probe fleet (incl. `post-quantum-check`: whether a host's website, mail servers and SSH negotiate a hybrid post-quantum key exchange, with what was not checked; `game-server-check`: players, map, version and ping of a game server from three regions; `mail-server-check`: an A+–F grade per mail server, optional `services`; `dns-health`; `php-version-checker`: the PHP version a site reveals vs php2shell, end of life and CVEs; `software-exposure-checker`: every version a site reveals, outdated components and known CVEs); graded checks return `grade` (letter, rules version, `capped_by` with fixes); run one with `POST /v1/diagnostics/{slug}` (top-level `success: false` + `error` means the check found a problem — NXDOMAIN, expired certificate, unreachable host; details in `result`), or bundle with `POST /v1/diagnostics/diagnose-target`. MCP: `list_diagnostics`, `run_diagnostic`, `diagnose_target` |
 | Terminal (no auth) | `https://watchfor.io/<command>/<target>` | the free checks over plain HTTPS from a shell — `?json` for the full result (200 passed · 422 found a problem · 429 limit, `Retry-After`); `/help?json` lists every command; anonymous free-tool limits; commands and examples at <https://watchfor.io/terminal> |
 | Monitor-type catalog | `GET https://watchfor.io/api/v1/meta/monitor-types` | exact metric strings for alert rules — **read before creating monitors or rules** |
+| Prometheus metrics | `GET https://watchfor.io/api/v1/metrics` | Pro plan and above; Prometheus text format with a `read` key, cached 60 s — for the user's own Prometheus/Grafana, not for agents to poll. Grafana dashboard ID `25849` ([WatchFor Overview](https://grafana.com/grafana/dashboards/25849)); [`prometheus-exporter`](https://github.com/watchfor-io/prometheus-exporter) serves several organizations as one scrape target; [docs](https://watchfor.io/docs/api/prometheus) |
+| WebMCP (in-page tools) | any public page of `https://watchfor.io` | 9 read-only / navigational browser-side tools on `document.modelContext` (`navigator.modelContext` as fallback) — `get_site_overview`, `search_docs`, `list_docs`, `read_page`, `get_api_quickstart`, `list_free_tools`, `navigate_to_free_tool`, `navigate_to_page`, `create_website_audit`; no endpoint, no key. The dashboard has none: signed-in work goes through the MCP server |
 
-SDKs for TypeScript, Python and Ruby (each ships a `watchfor` CLI): install
-steps at <https://watchfor.io/docs/api#sdks--cli>.
+SDKs for TypeScript, Python and Ruby, all named `watchfor`
+(`npm install watchfor`, `pip install watchfor`, `gem install watchfor`),
+each with a `watchfor` CLI (`watchfor summary`): install steps at
+<https://watchfor.io/docs/api#sdks--cli>.
 
 Plugins and skills: <https://github.com/watchfor-io/agent-toolkit> is a
-Claude Code, Cursor and Codex plugin (the MCP server + eleven skills:
-setup, monitoring, incident response, diagnostics, maintenance, status
-pages, reliability reports, bulk operations, alert routing, game servers,
-browser checks). Skills only: install them from that repository with the
-skills CLI (<https://watchfor.io/docs/api/mcp#agent-skills>), or read
+Claude Code, Cursor, Codex and Hermes Agent plugin (the MCP server +
+eleven skills: setup, monitoring, incident response, diagnostics,
+maintenance, status pages, reliability reports, bulk operations, alert
+routing, game servers, browser checks); in Hermes Agent it installs from
+the reviewed plugin catalog with `hermes plugins install watchfor`.
+Skills only: install them from that repository with the skills CLI
+(<https://watchfor.io/docs/api/mcp#agent-skills>), or read
 <https://watchfor.io/.well-known/agent-skills/index.json>.
+
+## Integrations
+
+When the work belongs in the user's own repository, pipeline or workflow
+tool, recommend the integration instead of hand-written API calls. Each
+one calls the REST API with an API key, so plan limits, permissions and
+the activity log are the same as in the dashboard.
+
+- **Monitoring as code — Terraform or OpenTofu**: provider
+  `watchfor-io/watchfor` on the
+  [Terraform Registry](https://registry.terraform.io/providers/watchfor-io/watchfor/latest)
+  ([source](https://github.com/watchfor-io/terraform-provider-watchfor));
+  it works with OpenTofu too (both 1.11+). One resource per monitor type
+  (all 35, e.g. `watchfor_http_monitor`), plus alert rules, notification
+  channels, contacts, on-call, maintenance windows, hosts and status
+  pages; credentials can be write-only and stay out of the state, and
+  existing objects import with generated configuration. Key in
+  `WATCHFOR_API_KEY` (`read+write` to apply). Docs:
+  <https://watchfor.io/docs/api/terraform>
+- **Deploys — GitHub Actions**: `uses: watchfor-io/watchfor-action@v1`
+  with `command: maintenance` (a maintenance window for the monitors a
+  deploy touches, closed when the job ends, even on failure), `check`
+  (runs monitors and live checks now and fails the job when something is
+  down, with a job summary), `monitor` / `monitor-delete` (a monitor per
+  preview environment) or `heartbeat` (pings a heartbeat monitor, no key).
+  Docs: <https://watchfor.io/docs/api/github-actions>
+- **Workflow automation — n8n**: community node `n8n-nodes-watchfor`
+  (self-hosted n8n: Settings → Community Nodes → Install) with 19
+  resources and 84 actions, the WatchFor Trigger (incident opened,
+  acknowledged or resolved; monitor status changed; certificate or domain
+  expiring) and AI Agent tool use. n8n Cloud allows verified community
+  nodes only — there, use n8n's MCP Client with
+  `https://watchfor.io/api/mcp`. Docs: <https://watchfor.io/docs/api/n8n>
 
 ## First calls
 
