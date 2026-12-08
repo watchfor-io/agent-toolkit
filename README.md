@@ -207,7 +207,7 @@ Official zero-dependency clients + `watchfor` CLI, mirroring the REST API resour
 
 Install steps: [watchfor.io/docs/api#sdks--cli](https://watchfor.io/docs/api#sdks--cli).
 
-Source: [`watchfor-io/sdk`](https://github.com/watchfor-io/sdk) (MIT) — the three SDKs and the CLI in one repository. Every release is published from its GitHub Actions workflow with trusted publishing after a maintainer approves it, and is verifiable: npm provenance, PyPI attestations and a Sigstore-signed gem ([how to check](https://github.com/watchfor-io/sdk/blob/main/RELEASING.md#verifying-a-release)). Bugs and ideas: [issues](https://github.com/watchfor-io/sdk/issues).
+Source: [`watchfor-io/sdk`](https://github.com/watchfor-io/sdk) (MIT) — the three SDKs and the CLI in one repository. Releases are published from its GitHub Actions workflow with trusted publishing after a maintainer approves them, and each one published there carries npm provenance, PyPI attestations and a Sigstore-signed gem ([how to check](https://github.com/watchfor-io/sdk/blob/main/RELEASING.md#verifying-a-release)). Bugs and ideas: [issues](https://github.com/watchfor-io/sdk/issues).
 
 With an OAuth token, pick the organization: `new WatchFor({ apiKey, organization })` /
 `WatchFor(api_key, organization=...)` / `Watchfor::Client.new(api_key:, organization:)`,

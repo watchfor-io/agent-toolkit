@@ -92,10 +92,9 @@ SDKs for TypeScript, Python and Ruby, all named `watchfor`
 (`npm install watchfor`, `pip install watchfor`, `gem install watchfor`),
 each with a `watchfor` CLI (`watchfor summary`): install steps at
 <https://watchfor.io/docs/api#sdks--cli>. Source (MIT):
-<https://github.com/watchfor-io/sdk> — every release is published from its
-GitHub Actions workflow with trusted publishing and is verifiable (npm
-provenance, PyPI attestations, signed gems); report SDK bugs as issues
-there.
+<https://github.com/watchfor-io/sdk> — releases published from its GitHub
+Actions workflow with trusted publishing carry npm provenance, PyPI
+attestations and signed gems; report SDK bugs as issues there.
 
 Plugins and skills: <https://github.com/watchfor-io/agent-toolkit> is a
 Claude Code, Cursor, Codex and Hermes Agent plugin (the MCP server +
