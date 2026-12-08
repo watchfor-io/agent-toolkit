@@ -50,7 +50,9 @@ alerts stay muted until the planned end.
 
 `set_monitor_paused` with `paused: true` / `false` - idempotent. Pausing
 closes open incidents; resuming queues one immediate check (at most one per
-monitor per 10 minutes). Many monitors at once: `watchfor-bulk-operations`.
+monitor per 10 minutes). A browser check: test its saved script first
+(`watchfor-browser-checks`, "Resume a paused check"). Many monitors at once:
+`watchfor-bulk-operations`.
 Use pause for monitors being decommissioned or reworked, not for a
 30-minute deploy.
 

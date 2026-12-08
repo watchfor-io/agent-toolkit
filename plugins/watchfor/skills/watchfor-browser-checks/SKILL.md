@@ -41,6 +41,18 @@ critical, after 2 failed runs in a row). Other metrics:
 `metrics['playwright.failed_requests']`, `metrics['playwright.lcp_ms_max']`,
 `metrics['playwright.flaky']`, `metrics['playwright.script_error']`.
 
+## Resume a paused check
+
+A paused check's script can fall behind the site, and a failing first check
+after the resume opens an incident. Before `set_monitor_paused` with
+`paused: false`, call `test_playwright_script` with only `monitor_id` (REST
+`POST /api/v1/playwright/test-runs` with `{"monitor_id": "…"}`): the saved
+script runs once against its target, with its timeout and retry, from its
+own location; nothing is saved. Tell the user the result - passed, or the
+failed step and its error - and resume if it passed or they still want it.
+The resume is never refused; when the last run failed or is more than a
+week old, its answer carries a `hint`.
+
 ## Explain a failure
 
 1. `list_playwright_runs` with the monitor id and `status=failed` - runs

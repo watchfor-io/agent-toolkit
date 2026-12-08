@@ -78,6 +78,7 @@ production shapes.
 | Surface | URL | Notes |
 | --- | --- | --- |
 | REST API | `https://watchfor.io/api/v1` | [OpenAPI 3.1](https://watchfor.io/openapi.json), cursor pagination, `Idempotency-Key` on POSTs, JSON errors |
+| Postman | `https://www.postman.com/watchfor/watchfor-api` | public workspace: the "WatchFor API" collection, imported from the OpenAPI spec (a snapshot, refreshed after API changes); auth `Bearer {{bearerToken}}` |
 | MCP server | `https://watchfor.io/api/mcp` | 78 tools + resources + prompts; anonymous `initialize`/`tools/list` |
 | Docs MCP server | `https://watchfor.io/api/docs-mcp` | read-only `list_docs`/`search_docs`/`search_blog`/`read_doc`, no auth |
 | A2A agent | `https://watchfor.io/api/a2a` | 19 skills; [Agent Card](https://watchfor.io/.well-known/agent-card.json) |
@@ -90,7 +91,11 @@ production shapes.
 SDKs for TypeScript, Python and Ruby, all named `watchfor`
 (`npm install watchfor`, `pip install watchfor`, `gem install watchfor`),
 each with a `watchfor` CLI (`watchfor summary`): install steps at
-<https://watchfor.io/docs/api#sdks--cli>.
+<https://watchfor.io/docs/api#sdks--cli>. Source (MIT):
+<https://github.com/watchfor-io/sdk> — every release is published from its
+GitHub Actions workflow with trusted publishing and is verifiable (npm
+provenance, PyPI attestations, signed gems); report SDK bugs as issues
+there.
 
 Plugins and skills: <https://github.com/watchfor-io/agent-toolkit> is a
 Claude Code, Cursor, Codex and Hermes Agent plugin (the MCP server +

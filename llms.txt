@@ -33,4 +33,5 @@
 
 - [llms.txt](https://watchfor.io/llms.txt): the product overview for language models
 - [agents.md](https://watchfor.io/agents.md): agent quickstart
+- [SDK source](https://github.com/watchfor-io/sdk): the TypeScript, Python and Ruby SDKs and the watchfor CLI (MIT); releases with npm provenance, PyPI attestations and signed gems
 - [OpenAPI](https://watchfor.io/openapi.json) · [MCP docs](https://watchfor.io/docs/api/mcp) · [Authentication](https://watchfor.io/docs/api/authentication)
