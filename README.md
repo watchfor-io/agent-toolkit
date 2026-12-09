@@ -146,6 +146,7 @@ Monitors, alert rules, incidents, status pages, maintenance windows, reports and
 All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan rate limits:
 
 - **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (118 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
+- **Postman** — [public workspace](https://www.postman.com/watchfor/watchfor-api): the "WatchFor API" collection, imported from the OpenAPI spec and refreshed after API changes (auth `Bearer {{bearerToken}}`)
 - **MCP server** (78 tools, Streamable HTTP) — `https://watchfor.io/api/mcp` · [manifest](https://watchfor.io/.well-known/mcp.json)
 - **Documentation MCP server** (read-only, no auth) — `https://watchfor.io/api/docs-mcp`
 - **A2A agent** (19 skills, JSON-RPC) — `https://watchfor.io/api/a2a` · [Agent Card](https://watchfor.io/.well-known/agent-card.json)
@@ -205,6 +206,8 @@ Official zero-dependency clients + `watchfor` CLI, mirroring the REST API resour
 | Ruby | `watchfor` on RubyGems | [![Gem](https://img.shields.io/gem/v/watchfor)](https://rubygems.org/gems/watchfor) |
 
 Install steps: [watchfor.io/docs/api#sdks--cli](https://watchfor.io/docs/api#sdks--cli).
+
+Source: [`watchfor-io/sdk`](https://github.com/watchfor-io/sdk) (MIT) — the three SDKs and the CLI in one repository. Releases are published from its GitHub Actions workflow with trusted publishing after a maintainer approves them, and each one published there carries npm provenance, PyPI attestations and a Sigstore-signed gem ([how to check](https://github.com/watchfor-io/sdk/blob/main/RELEASING.md#verifying-a-release)). Bugs and ideas: [issues](https://github.com/watchfor-io/sdk/issues).
 
 With an OAuth token, pick the organization: `new WatchFor({ apiKey, organization })` /
 `WatchFor(api_key, organization=...)` / `Watchfor::Client.new(api_key:, organization:)`,
