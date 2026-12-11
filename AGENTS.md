@@ -116,8 +116,9 @@ the activity log are the same as in the dashboard.
 - **Monitoring as code — Terraform or OpenTofu**: provider
   `watchfor-io/watchfor` on the
   [Terraform Registry](https://registry.terraform.io/providers/watchfor-io/watchfor/latest)
-  ([source](https://github.com/watchfor-io/terraform-provider-watchfor));
-  it works with OpenTofu too (both 1.11+). One resource per monitor type
+  and the [OpenTofu Registry](https://search.opentofu.org/provider/watchfor-io/watchfor/latest)
+  ([source](https://github.com/watchfor-io/terraform-provider-watchfor)):
+  `terraform init` or `tofu init` (both 1.11+). One resource per monitor type
   (all 35, e.g. `watchfor_http_monitor`), plus alert rules, notification
   channels, contacts, on-call, maintenance windows, hosts and status
   pages; credentials can be write-only and stay out of the state, and
@@ -131,12 +132,13 @@ the activity log are the same as in the dashboard.
   down, with a job summary), `monitor` / `monitor-delete` (a monitor per
   preview environment) or `heartbeat` (pings a heartbeat monitor, no key).
   Docs: <https://watchfor.io/docs/api/github-actions>
-- **Workflow automation — n8n**: community node `n8n-nodes-watchfor`
-  (self-hosted n8n: Settings → Community Nodes → Install) with 19
-  resources and 84 actions, the WatchFor Trigger (incident opened,
-  acknowledged or resolved; monitor status changed; certificate or domain
-  expiring) and AI Agent tool use. n8n Cloud allows verified community
-  nodes only — there, use n8n's MCP Client with
+- **Workflow automation — n8n**: node `n8n-nodes-watchfor`, verified by
+  n8n ([n8n.io](https://n8n.io/integrations/watchfor/)); on n8n Cloud and
+  self-hosted n8n the instance owner or an admin searches the nodes panel
+  for WatchFor and installs it. 19 resources and 84 actions, the WatchFor
+  Trigger (incident opened, acknowledged or resolved; monitor status
+  changed; certificate or domain expiring) and AI Agent tool use. For an
+  n8n AI Agent with no install, n8n's MCP Client works with
   `https://watchfor.io/api/mcp`. Docs: <https://watchfor.io/docs/api/n8n>
 
 ## First calls
