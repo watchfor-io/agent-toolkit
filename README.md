@@ -58,6 +58,14 @@ hermes plugins install watchfor
 
 WatchFor is in the reviewed [Hermes Agent plugin catalog](https://hermes-agent.nousresearch.com/marketplace/watchfor), so it installs by name (`hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable` installs the current version from this repository instead). [Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so Hermes asks before every WatchFor call, reads included. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
 
+### OpenClaw
+
+```bash
+openclaw plugins install clawhub:@watchfor/openclaw
+```
+
+[`@watchfor/openclaw`](https://clawhub.ai/plugins/@watchfor/openclaw) on ClawHub bundles the eleven skills with the MCP server, declared with OAuth so no credential is stored in the plugin. Sign in from the WatchFor plugin page in the OpenClaw Control UI, or run `openclaw mcp login watchfor`. Without the plugin, `openclaw mcp set` adds the server alone ([setup](https://watchfor.io/docs/api/mcp#openclaw)).
+
 ### Google Antigravity
 
 ```bash
@@ -217,8 +225,8 @@ on the CLI (SDKs 0.16.0+).
 
 ## Terraform and OpenTofu
 
-The `watchfor-io/watchfor` provider (`version = "~> 0.1"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts and status pages in a repository.
-Docs: https://watchfor.io/docs/api/terraform · Registry: https://registry.terraform.io/providers/watchfor-io/watchfor/latest · Source: https://github.com/watchfor-io/terraform-provider-watchfor
+The `watchfor-io/watchfor` provider (`version = "~> 0.1"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts and status pages in a repository. It is on the Terraform Registry and the OpenTofu Registry, so `terraform init` and `tofu init` install it from the same configuration.
+Docs: https://watchfor.io/docs/api/terraform · Terraform Registry: https://registry.terraform.io/providers/watchfor-io/watchfor/latest · OpenTofu Registry: https://search.opentofu.org/provider/watchfor-io/watchfor/latest · Source: https://github.com/watchfor-io/terraform-provider-watchfor
 
 ## GitHub Actions
 
@@ -227,8 +235,8 @@ Docs: https://watchfor.io/docs/api/github-actions · Marketplace: https://github
 
 ## n8n
 
-The community node `n8n-nodes-watchfor` puts WatchFor in n8n workflows: 19 resources and 84 actions, a trigger for incidents, monitor status changes and expiring certificates and domains, and AI Agent tool use. n8n Cloud allows verified community nodes only; there, use n8n's MCP Client with `https://watchfor.io/api/mcp`.
-Docs: https://watchfor.io/docs/api/n8n · npm: https://www.npmjs.com/package/n8n-nodes-watchfor · Source: https://github.com/watchfor-io/n8n-nodes-watchfor
+The node `n8n-nodes-watchfor`, verified by n8n, puts WatchFor in n8n workflows: 19 resources and 84 actions, a trigger for incidents, monitor status changes and expiring certificates and domains, and AI Agent tool use. On n8n Cloud and self-hosted n8n, search the nodes panel for WatchFor and install it. For an AI Agent with no install, n8n's MCP Client works with `https://watchfor.io/api/mcp`.
+Docs: https://watchfor.io/docs/api/n8n · n8n.io: https://n8n.io/integrations/watchfor/ · npm: https://www.npmjs.com/package/n8n-nodes-watchfor · Source: https://github.com/watchfor-io/n8n-nodes-watchfor
 
 
 ## Quickstart (60 seconds)
