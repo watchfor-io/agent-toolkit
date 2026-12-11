@@ -58,6 +58,14 @@ hermes plugins install watchfor
 
 WatchFor is in the reviewed [Hermes Agent plugin catalog](https://hermes-agent.nousresearch.com/marketplace/watchfor), so it installs by name (`hermes plugins install watchfor-io/agent-toolkit/plugins/watchfor --enable` installs the current version from this repository instead). [Hermes Agent](https://hermes-agent.nousresearch.com) (0.22.0 or later) loads `plugins/watchfor/` as a portable [Agent Plugins](https://agent-plugins.org) package: the eleven skills plus the MCP server, marked `trust: untrusted` so Hermes asks before every WatchFor call, reads included. Turn on sign-in once with `auth: oauth` under `mcp_servers.watchfor` in `~/.hermes/config.yaml`, then run `hermes mcp login watchfor` ([details](./plugins/watchfor/README.md#hermes-agent)).
 
+### OpenClaw
+
+```bash
+openclaw plugins install clawhub:@watchfor/openclaw
+```
+
+[`@watchfor/openclaw`](https://clawhub.ai/plugins/@watchfor/openclaw) on ClawHub bundles the eleven skills with the MCP server, declared with OAuth so no credential is stored in the plugin. Sign in from the WatchFor plugin page in the OpenClaw Control UI, or run `openclaw mcp login watchfor`. Without the plugin, `openclaw mcp set` adds the server alone ([setup](https://watchfor.io/docs/api/mcp#openclaw)).
+
 ### Google Antigravity
 
 ```bash

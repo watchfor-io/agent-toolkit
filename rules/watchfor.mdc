@@ -46,9 +46,15 @@ hold the full workflows; these are the rules that keep every call correct.
   `process.env.NAME` (Playwright).
 - 429 → wait `Retry-After` seconds.
 
-## Dashboard-only
+## REST-only and dashboard-only
 
-Notification channel setup, on-call schedules and escalation policies,
-muting a monitor, host enrolment, status-page components after creation.
-A field for one of them is a 400 that says so - tell the user where to
-change it instead of retrying.
+- **REST-only** (no MCP tool; the REST API at https://watchfor.io/docs/api
+  does it): notification channel setup, on-call schedule and escalation
+  policy changes, adding, rotating or removing hosts, variables, bulk
+  actions and maintenance-window edits.
+- **Dashboard-only**: muting a monitor's alerts, inviting members, renaming
+  a host, a status page's logo
+  ([full list](https://watchfor.io/docs/api#dashboard-only)).
+
+A field for a dashboard-only setting is a 400 that says so - tell the user
+where to change it instead of retrying.

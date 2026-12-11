@@ -156,10 +156,13 @@ the activity log are the same as in the dashboard.
   `Unknown field: isPaused (use "is_paused")`). Monitor settings are
   checked with the dashboard's rules: a bad value is a `400` naming
   `config.<field>`.
-- A few settings are dashboard-only — notification channel setup, on-call
-  schedules, muting a monitor's alerts, renaming a host and more
-  ([list](https://watchfor.io/docs/api#dashboard-only)); a field for one
-  of them is a `400` that says so. Tell the user where to change it.
+- Notification channel setup, on-call schedule and escalation policy
+  changes, and adding, rotating or removing hosts are REST-only: the REST
+  API does them, the MCP server has no tool for them. A few settings are
+  dashboard-only — muting a monitor's alerts, inviting members, renaming a
+  host and more ([list](https://watchfor.io/docs/api#dashboard-only)); a
+  field for one of them is a `400` that says so. Tell the user where to
+  change it.
 - `delete_monitor` / `DELETE /monitors/{id}` is **irreversible** (removes
   alert rules and incident history) — confirm with the user first unless
   they explicitly asked for deletion.
