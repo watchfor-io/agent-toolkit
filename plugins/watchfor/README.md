@@ -105,7 +105,7 @@ with PKCE; Antigravity registers its own client). MCP server only, in
 | [`watchfor-setup`](skills/watchfor-setup/SKILL.md) | Connecting a client, fixing 401/403, picking an organization, checking plan limits |
 | [`watchfor-monitoring`](skills/watchfor-monitoring/SKILL.md) | Creating and changing monitors and alert rules for all 35 monitor types, and hosts |
 | [`watchfor-incident-response`](skills/watchfor-incident-response/SKILL.md) | Something is down: triage, root cause, acknowledge/resolve, false positives, post-mortems |
-| [`watchfor-diagnostics`](skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations: 29 checks, graded A+ to F where it applies |
+| [`watchfor-diagnostics`](skills/watchfor-diagnostics/SKILL.md) | Measuring a target live from 20 locations: 30 checks, graded A+ to F where it applies |
 | [`watchfor-maintenance`](skills/watchfor-maintenance/SKILL.md) | Deploys and planned work: maintenance windows, pausing, MCP release markers, page-integrity baselines |
 | [`watchfor-status-pages`](skills/watchfor-status-pages/SKILL.md) | What customers see: creating pages, posting and updating incident announcements |
 | [`watchfor-reliability-reports`](skills/watchfor-reliability-reports/SKILL.md) | Uptime and SLA reports, MTTR/MTBF, flakiest services, report emails |
