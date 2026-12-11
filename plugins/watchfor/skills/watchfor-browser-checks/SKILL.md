@@ -29,7 +29,8 @@ a slot in the plan's test runs per hour.
    Settings → Variables & secrets (passwords as secrets). Don't rewrite the
    script around them.
 6. Once a run passes and the user agrees: `list_locations` (pick locations
-   with `browser: true`), then `create_monitor` with `type: "playwright"`,
+   with `browser: true`; with `whole_regions_only: true`, all of a region's
+   browser locations), then `create_monitor` with `type: "playwright"`,
    the site as `target`, `interval` (the plan sets the minimum - check
    `get_plan`) and `config.script`. Optional: `timeoutSeconds` (default 60,
    plan maximum), `retry` (default true, one retry in a fresh browser),

@@ -19,7 +19,9 @@ journeys have their own skills (`watchfor-game-servers`,
    default alert rules and the exact metric strings. Read it every time;
    it is the contract.
 3. `get_plan` - is the type in the plan, what is the minimum interval, how
-   many regions. `list_locations` for location ids.
+   many regions. `list_locations` for location ids; with
+   `whole_regions_only: true` (Free) send every id of each region you use -
+   one city alone is refused (picking cities is a paid feature).
 4. Look for a duplicate first: `list_monitors` with `q` (name or target).
    If one exists, show it and ask before creating another.
 5. `create_monitor` (write scope): `type`, `name`, `target`, `interval` in
