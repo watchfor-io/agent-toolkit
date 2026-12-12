@@ -60,6 +60,11 @@ REST: `GET /api/v1/diagnostics`, `POST /api/v1/diagnostics/{slug}`,
   exact `fix`). `letter: null` = not graded (couldn't measure), never a
   verdict.
 - `location` names where it ran - quote it ("from Frankfurt, TLS 1.3, A").
+- Diagnostics measure from WatchFor's network: they can't see inside a home
+  or LAN. For a Home Assistant monitor (tag `home-assistant`) the evidence
+  is the report its `/fail` ping carried (`get_incident` → `report`) - don't
+  run diagnostics against Home Assistant devices, and never ask for its
+  credentials.
 
 ## Typical uses
 
