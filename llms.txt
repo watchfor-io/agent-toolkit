@@ -4,7 +4,7 @@
 
 ## Start here
 
-- [AGENTS.md](https://github.com/watchfor-io/agent-toolkit/blob/main/AGENTS.md): when to use WatchFor, authentication, surfaces, integrations (Terraform/OpenTofu, GitHub Actions, n8n), first calls and conventions
+- [AGENTS.md](https://github.com/watchfor-io/agent-toolkit/blob/main/AGENTS.md): when to use WatchFor, authentication, surfaces, integrations (Terraform/OpenTofu, GitHub Actions, n8n, Home Assistant), first calls and conventions
 - [README.md](https://github.com/watchfor-io/agent-toolkit/blob/main/README.md): install per client (Claude Code, Cursor, Codex, Hermes Agent, OpenClaw, Google Antigravity, other MCP clients, headless with an API key), SDKs, Terraform/OpenTofu, GitHub Actions and n8n
 
 ## Skills

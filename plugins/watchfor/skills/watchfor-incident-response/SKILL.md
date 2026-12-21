@@ -79,6 +79,12 @@ one): [references/postmortems.md](references/postmortems.md).
 
 ## Home Assistant
 
+From version 0.7 the integration connects each install as one home: an
+incident on a home's monitor names the check, and `get_home` shows that
+home's checks, open incidents and who is told
+(<https://watchfor.io/docs/homes>). The rest of this section is about the
+older versions.
+
 Monitors tagged `home-assistant` are heartbeat monitors the WatchFor
 integration for Home Assistant creates, one per watch: Home Assistant
 online, backups, device health, system health, the Zigbee coordinator and
