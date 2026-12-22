@@ -1,6 +1,6 @@
 {
 	"name": "WatchFor",
-	"description": "Uptime & infrastructure monitoring MCP server — 82 tools over monitors and their checks, Playwright browser checks (test runs and run results), hosts (servers running watchfor-agent), homes (Home Assistant installs: checks, who is told and how urgently, test alerts), live diagnostics from the probe fleet, alert rules, incidents, maintenance windows, contacts, notification channels and history, status pages and announcements, on-call and the org audit trail (results carry the same detail the dashboard shows), plus reference resources (monitor-type catalog, OpenAPI spec) and prompt templates (diagnose, set up a monitor, reliability report).",
+	"description": "Uptime & infrastructure monitoring MCP server — 84 tools over monitors and their checks, Playwright browser checks (test runs and run results), hosts (servers running watchfor-agent), homes (Home Assistant installs: checks, who is told and how urgently, test alerts, settings, pause and resume), live diagnostics from the probe fleet, alert rules, incidents, maintenance windows, contacts, notification channels and history, status pages and announcements, on-call and the org audit trail (results carry the same detail the dashboard shows), plus reference resources (monitor-type catalog, OpenAPI spec) and prompt templates (diagnose, set up a monitor, reliability report).",
 	"endpoint": "https://watchfor.io/api/mcp",
 	"url": "https://watchfor.io/api/mcp",
 	"transport": "streamable-http",
