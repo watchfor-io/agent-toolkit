@@ -45,6 +45,11 @@ Use WatchFor when the user asks to:
   group, no channel, or channels that take warnings only) — tell the user;
 - **keep monitoring in a repository or a pipeline** — Terraform/OpenTofu,
   GitHub Actions or n8n: see [Integrations](#integrations) below;
+- **see inside short-lived sandboxes** (E2B, Daytona, Modal, Vercel Sandbox,
+  Docker, Kubernetes): which run ran out of memory, waited for the CPU, filled
+  its disk, could not reach an API or was forgotten — sandhopper inside the
+  sandbox, `GET /api/v1/sandboxes` and `/sandbox-groups` (MCP
+  `list_sandboxes`, `get_sandbox`), docs: <https://watchfor.io/docs/sandboxes>;
 - **watch a Home Assistant home** from outside (Home Assistant, the power
   or the internet down; leaks, devices, batteries) — the WatchFor
   integration for Home Assistant: see [Integrations](#integrations) below.
@@ -82,7 +87,7 @@ production shapes.
 | --- | --- | --- |
 | REST API | `https://watchfor.io/api/v1` | [OpenAPI 3.1](https://watchfor.io/openapi.json), cursor pagination, `Idempotency-Key` on POSTs, JSON errors |
 | Postman | `https://www.postman.com/watchfor/watchfor-api` | public workspace: the "WatchFor API" collection, imported from the OpenAPI spec (a snapshot, refreshed after API changes); auth `Bearer {{bearerToken}}` |
-| MCP server | `https://watchfor.io/api/mcp` | 84 tools + resources + prompts; anonymous `initialize`/`tools/list` |
+| MCP server | `https://watchfor.io/api/mcp` | 88 tools + resources + prompts; anonymous `initialize`/`tools/list` |
 | Docs MCP server | `https://watchfor.io/api/docs-mcp` | read-only `list_docs`/`search_docs`/`search_blog`/`read_doc`, no auth |
 | A2A agent | `https://watchfor.io/api/a2a` | 19 skills; [Agent Card](https://watchfor.io/.well-known/agent-card.json) |
 | Live diagnostics | `GET https://watchfor.io/api/v1/diagnostics` | 30 on-demand checks from the probe fleet (incl. `post-quantum-check`: whether a host's website, mail servers and SSH negotiate a hybrid post-quantum key exchange, with what was not checked; `game-server-check`: players, map, version and ping of a game server from three regions; `mail-server-check`: an A+–F grade per mail server, optional `services`; `dns-health`; `php-version-checker`: the PHP version a site reveals vs php2shell, end of life and CVEs; `software-exposure-checker`: every version a site reveals, outdated components and known CVEs); graded checks return `grade` (letter, rules version, `capped_by` with fixes); run one with `POST /v1/diagnostics/{slug}` (top-level `success: false` + `error` means the check found a problem — NXDOMAIN, expired certificate, unreachable host; details in `result`), or bundle with `POST /v1/diagnostics/diagnose-target`. MCP: `list_diagnostics`, `run_diagnostic`, `diagnose_target` |

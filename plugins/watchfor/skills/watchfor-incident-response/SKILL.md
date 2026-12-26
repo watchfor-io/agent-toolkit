@@ -77,6 +77,14 @@ most likely cause (say how sure), one concrete next step.
 `get_postmortem` / `update_postmortem` (plan feature; any member may write
 one): [references/postmortems.md](references/postmortems.md).
 
+## Sandboxes
+
+An incident of a group of sandboxes names the sandbox and what happened to it
+(memory ran out, the disk filled up, its command failed). `list_sandboxes`
+finds the others with the same trouble, `get_sandbox` says why and what to
+change. "Probably" ran out of memory: its last report said memory was nearly
+full, and then the provider took the whole sandbox away.
+
 ## Home Assistant
 
 From version 0.7 the integration connects each install as one home: an
