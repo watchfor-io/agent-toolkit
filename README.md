@@ -258,7 +258,7 @@ on the CLI (SDKs 0.16.0+).
 
 ## Terraform and OpenTofu
 
-The `watchfor-io/watchfor` provider (`version = "~> 0.1"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts, the settings and alerting of homes (0.2 and later) and status pages in a repository. It is on the Terraform Registry and the OpenTofu Registry, so `terraform init` and `tofu init` install it from the same configuration.
+The `watchfor-io/watchfor` provider (`version = "~> 0.3"`) keeps monitors (35 typed resources), alert rules, notification channels, on-call, maintenance windows, hosts, groups of sandboxes and their keys (0.3 and later), the settings and alerting of homes (0.2 and later) and status pages in a repository. It is on the Terraform Registry and the OpenTofu Registry, so `terraform init` and `tofu init` install it from the same configuration.
 Docs: https://watchfor.io/docs/api/terraform · Terraform Registry: https://registry.terraform.io/providers/watchfor-io/watchfor/latest · OpenTofu Registry: https://search.opentofu.org/provider/watchfor-io/watchfor/latest · Source: https://github.com/watchfor-io/terraform-provider-watchfor
 
 ## GitHub Actions

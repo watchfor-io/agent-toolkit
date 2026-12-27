@@ -129,10 +129,12 @@ log are the same as in the dashboard.
   ([source](https://github.com/watchfor-io/terraform-provider-watchfor)):
   `terraform init` or `tofu init` (both 1.11+). One resource per monitor type
   (all 35, e.g. `watchfor_http_monitor`), plus alert rules, notification
-  channels, contacts, on-call, maintenance windows, hosts, the settings
-  and alerting of homes (0.2 and later) and status pages; credentials can
-  be write-only and stay out of the state, and existing objects import
-  with generated configuration. Key in
+  channels, contacts, on-call, maintenance windows, hosts, groups of
+  sandboxes and their keys (0.3 and later), the settings and alerting of
+  homes (0.2 and later) and status pages; most credentials can be
+  write-only and stay out of the state (a sandbox key and a host token are
+  kept in it, marked sensitive), and existing objects import with
+  generated configuration. Key in
   `WATCHFOR_API_KEY` (`read+write` to apply). Docs:
   <https://watchfor.io/docs/api/terraform>
 - **Deploys — GitHub Actions**: `uses: watchfor-io/watchfor-action@v1`
