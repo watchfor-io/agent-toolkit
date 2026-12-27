@@ -153,7 +153,7 @@ Monitors, alert rules, incidents, status pages, maintenance windows, reports and
 
 All surfaces share the same auth (org-scoped API key or OAuth 2.1) and per-plan rate limits:
 
-- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (142 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
+- **REST API** — `https://watchfor.io/api/v1` · [OpenAPI 3.1 spec](https://watchfor.io/openapi.json) (143 operations, cursor pagination, `Idempotency-Key`, typed JSON errors)
 - **Postman** — [public workspace](https://www.postman.com/watchfor/watchfor-api): the "WatchFor API" collection, imported from the OpenAPI spec and refreshed after API changes (auth `Bearer {{bearerToken}}`)
 - **MCP server** (88 tools, Streamable HTTP) — `https://watchfor.io/api/mcp` · [manifest](https://watchfor.io/.well-known/mcp.json)
 - **Documentation MCP server** (read-only, no auth) — `https://watchfor.io/api/docs-mcp`
