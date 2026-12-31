@@ -5,11 +5,11 @@ description: Reads and manages WatchFor (watchfor.io) public status pages - what
 
 # Status pages
 
-A status page lives at `https://watchfor.io/stats/<slug>` (or the
-customer's own subdomain). **Components** are the services visitors see:
-monitors grouped by id or tag, or an external service whose public status
-the component mirrors. **Announcements** are incident notices with a
-public timeline. Confirmed incidents on component monitors can be
+A status page lives at `https://<slug>.watchfor.io` (and at
+`https://watchfor.io/stats/<slug>`). **Components** are the services
+visitors see: monitors grouped by id or tag, or an external service whose
+public status the component mirrors. **Announcements** are incident notices
+with a public timeline. Confirmed incidents on component monitors can be
 published automatically (`auto_publish_incidents`).
 
 ## Read
